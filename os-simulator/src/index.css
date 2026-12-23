@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   SysPulse Retro Hardware & Robotic Console Theme
+   Light: Warm Industrial Bone (#F2EFE9) | Dark: Matte Rack Obsidian (#141311)
+   Strictly Zero Blue Colors Anywhere
+   ===================================================================== */
+:root {
+  --sys-canvas: #EEF3F0;
+  --sys-grid: rgba(15, 23, 42, 0.03);
+  --sys-card: rgba(255, 255, 255, 0.74);
+  --sys-border: rgba(255, 255, 255, 0.85);
+  --sys-ink: #0F172A;
+  --sys-muted: #475569;
+  --sys-outline: #64748B;
+
+  --sys-container-low: rgba(241, 245, 249, 0.75);
+  --sys-container: rgba(226, 232, 240, 0.75);
+  --sys-container-high: #CBD5E1;
+
+  --sys-primary: #10B981;
+  --sys-primary-deep: #047857;
+  --sys-on-primary: #FFFFFF;
+  --sys-primary-container: #ECFDF5;
+  --sys-on-primary-container: #064E3B;
+
+  --sys-secondary: #D97706;
+  --sys-secondary-container: #FEF3C7;
+  --sys-on-secondary-container: #78350F;
+
+  --sys-tertiary: #C2410C;
+  --sys-tertiary-container: #FFEDD5;
+  --sys-on-tertiary-container: #7C2D12;
+
+  --sys-yellow: #F59E0B;
+  --sys-yellow-container: #FEF3C7;
+
+  --sys-error: #DC2626;
+  --sys-error-container: #FEE2E2;
+  --sys-on-error-container: #7F1D1D;
+
+  --sys-clay-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 16px 36px -12px rgba(15, 23, 42, 0.14);
+  --sys-pill-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 6px rgba(15, 23, 42, 0.10);
+  --sys-brick-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 8px -2px rgba(15, 23, 42, 0.10);
+}
+
+html.dark {
+  --sys-canvas: #0D1117;
+  --sys-grid: rgba(241, 245, 249, 0.035);
+  --sys-card: rgba(22, 27, 34, 0.88);
+  --sys-border: rgba(148, 163, 184, 0.18);
+  --sys-ink: #F1F5F9;
+  --sys-muted: #94A3B8;
+  --sys-outline: #64748B;
+
+  --sys-container-low: #161B22;
+  --sys-container: #1F2630;
+  --sys-container-high: #2D3644;
+
+  --sys-primary: #10B981;
+  --sys-primary-deep: #34D399;
+  --sys-on-primary: #052E16;
+  --sys-primary-container: #064E3B;
+  --sys-on-primary-container: #A7F3D0;
+
+  --sys-secondary: #F59E0B;
+  --sys-secondary-container: #451A03;
+  --sys-on-secondary-container: #FDE68A;
+
+  --sys-tertiary: #EA580C;
+  --sys-tertiary-container: #431407;
+  --sys-on-tertiary-container: #FED7AA;
+
+  --sys-yellow: #F59E0B;
+  --sys-yellow-container: #451A03;
+
+  --sys-error: #EF4444;
+  --sys-error-container: #450A0A;
+  --sys-on-error-container: #FECACA;
+
+  --sys-clay-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 24px -4px rgba(0, 0, 0, 0.55);
+  --sys-pill-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  --sys-brick-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 10px -2px rgba(0, 0, 0, 0.40);
+}
+
+@theme inline {
+  --color-cream-canvas: var(--sys-canvas);
+  --color-clay-white: var(--sys-card);
+  --color-clay-border: var(--sys-border);
+  --color-navy-ink: var(--sys-ink);
+
+  --color-candy-mint: var(--sys-primary);
+  --color-candy-yellow: var(--sys-yellow);
+  --color-candy-coral: var(--sys-error);
+  --color-candy-tangerine: var(--sys-secondary);
+  --color-candy-violet: #A3E635;
+
+  --color-emerald-accent: var(--sys-primary-deep);
+  --color-emerald-deep: var(--sys-primary-deep);
+  --color-amber-waiting: var(--sys-secondary);
+  --color-coral-deadlock: var(--sys-error);
+
+  --color-warm-canvas: var(--sys-canvas);
+  --color-alabaster-stone: var(--sys-container-low);
+  --color-pure-card: var(--sys-card);
+  --color-warm-border: var(--sys-border);
+  --color-ceramic-border: var(--sys-border);
+  --color-charcoal-ink: var(--sys-ink);
+
+  --color-process-emerald: #10B981;
+  --color-process-amber: #F59E0B;
+  --color-process-terracotta: #EA580C;
+  --color-process-olive: #65A30D;
+  --color-process-plum: #BE185D;
+
+  --color-light-primary: var(--sys-primary-deep);
+  --color-light-on-primary: var(--sys-on-primary);
+  --color-light-primary-container: var(--sys-primary-container);
+  --color-light-on-primary-container: var(--sys-on-primary-container);
+
+  --color-light-secondary: var(--sys-secondary);
+  --color-light-on-secondary: var(--sys-ink);
+  --color-light-secondary-container: var(--sys-secondary-container);
+  --color-light-on-secondary-container: var(--sys-on-secondary-container);
+
+  --color-light-tertiary: var(--sys-tertiary);
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: var(--sys-tertiary-container);
+  --color-light-on-tertiary-container: var(--sys-on-tertiary-container);
+
+  --color-light-surface: var(--sys-canvas);
+  --color-light-on-surface: var(--sys-ink);
+  --color-light-on-surface-variant: var(--sys-muted);
+  --color-light-surface-container-lowest: var(--sys-card);
+  --color-light-surface-container-low: var(--sys-container-low);
+  --color-light-surface-container: var(--sys-container);
+  --color-light-surface-container-high: var(--sys-container-high);
+  --color-light-outline: var(--sys-outline);
+  --color-light-outline-variant: var(--sys-border);
+
+  --color-light-error: var(--sys-error);
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: var(--sys-error-container);
+  --color-light-on-error-container: var(--sys-on-error-container);
+
+  --font-headline: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--sys-canvas);
+    color: var(--sys-ink);
+    font-family: var(--font-body);
+  }
+}
+
+.hw-canvas {
+  position: relative;
+  background-color: var(--sys-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 50% at 8% 8%, rgba(167, 243, 208, 0.72), transparent 65%),
+    radial-gradient(ellipse 55% 48% at 92% 10%, rgba(254, 215, 170, 0.65), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 52% 95%, rgba(221, 214, 254, 0.62), transparent 70%),
+    linear-gradient(to right, var(--sys-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sys-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  overflow-x: hidden;
+}
+
+html.dark .hw-canvas {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 10% 10%, rgba(16, 185, 129, 0.20), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 90% 12%, rgba(245, 158, 11, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 95%, rgba(139, 92, 246, 0.16), transparent 70%),
+    linear-gradient(to right, var(--sys-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sys-grid) 1px, transparent 1px);
+}
+
+.hw-canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(16, 185, 129, 0.055) 50%,
+    transparent 100%
+  );
+  height: 160px;
+}
+
+.hw-canvas > * {
+  position: relative;
+  z-index: 1;
+}
+
+.stage-3d {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.clay-card,
+.card-3d {
+  box-shadow: var(--sys-clay-shadow);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-radius: 18px;
+}
+
+.clay-pill {
+  box-shadow: var(--sys-pill-shadow);
+}
+
+.toy-brick,
+.cube-3d,
+.cube-3d-free {
+  box-shadow: var(--sys-brick-shadow);
+}
+
+.conveyor-track {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    var(--sys-grid) 10px,
+    var(--sys-grid) 20px
+  );
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes conveyorMove {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 0 0, 0 0, 28px 28px, 28px 28px; }
+}
+
+@keyframes busScan {
+  0% { transform: translateY(-160px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clay-pill {
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+  }
+
+  .clay-pill:hover {
+    transform: translateY(-1.5px);
+  }
+
+  .clay-pill:active {
+    transform: translateY(2px);
+  }
+
+  .card-3d {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  }
+
+  .toy-brick {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+  }
+
+  .toy-brick:hover {
+    transform: translateY(-2px);
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 4s linear infinite;
+  }
+
+  .conveyor-active {
+    animation: conveyorMove 1.2s linear infinite;
+  }
+
+  .hw-canvas {
+    animation: gridDrift 8s linear infinite;
+  }
+
+  .hw-canvas::before {
+    animation: busScan 9s linear infinite;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sys-container-low);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sys-container-high);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sys-outline);
+}

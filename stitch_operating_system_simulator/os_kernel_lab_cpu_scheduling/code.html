@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Kernel Lab — CPU Scheduling</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#059669',
+        'amber-waiting': '#D97706',
+        'coral-deadlock': '#DC2626',
+        'warm-canvas': '#F8F7F4',
+        'pure-card': '#FFFFFF',
+        'warm-border': '#E6E4DD',
+        'charcoal-ink': '#18181B',
+        'process-emerald': '#059669',
+        'process-amber': '#D97706',
+        'process-terracotta': '#C2410C',
+        'process-olive': '#4D7C0F',
+        'process-plum': '#9D174D',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#18181B',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDD5',
+        'light-on-tertiary-container': '#431407',
+        'light-surface': '#F8F7F4',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE3',
+        'light-surface-container-high': '#E6E4DD',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E6E4DD',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#690005',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#002114',
+        'dark-primary-container': '#005137',
+        'dark-on-primary-container': '#BEFFDC',
+        'dark-secondary': '#FA9129',
+        'dark-on-secondary': '#2F1500',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFEDE3',
+        'dark-tertiary': '#FB923C',
+        'dark-on-tertiary': '#431407',
+        'dark-tertiary-container': '#7C2D12',
+        'dark-on-tertiary-container': '#FFEDD5',
+        'dark-surface': '#171715',
+        'dark-on-surface': '#F4F3EF',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-surface-container-lowest': '#1F1F1C',
+        'dark-surface-container-low': '#262622',
+        'dark-surface-container': '#2E2E29',
+        'dark-surface-container-high': '#383832',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#383832',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Armata"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Armata&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-canvas text-charcoal-ink font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col bg-warm-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-pure-card border-b border-warm-border px-6 flex items-center justify-between gap-4">
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-light-primary-container border border-warm-border flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
+        </div>
+        <div class="flex items-baseline gap-2.5">
+          <h1 class="font-headline text-headline-md text-charcoal-ink tracking-tight" data-design-text-token="headline-md">OS Kernel Lab</h1>
+          <span class="font-body text-label-md text-light-on-surface-variant hidden sm:inline" data-design-text-token="label-md">University OS Simulator</span>
+        </div>
+      </div>
+
+      <!-- Simulation Controls -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <!-- Live Clock Pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-warm-border">
+          <span class="w-2 h-2 rounded-full bg-emerald-accent" id="clock-dot" aria-hidden="true"></span>
+          <span id="clock-pill" class="font-mono text-mono-md text-charcoal-ink tabular-nums" data-design-text-token="mono-md">T = 0</span>
+        </div>
+
+        <div class="h-5 w-px bg-warm-border" aria-hidden="true"></div>
+
+        <!-- Transport Buttons: Play, Pause, Step, Reset -->
+        <div class="flex items-center gap-1.5">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-play" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-emerald-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Play</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-pause" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-pure-card text-charcoal-ink border border-warm-border hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">pause</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Pause</span>
+          </button>
+
+          <button id="btn-step" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-pure-card text-charcoal-ink border border-warm-border hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">skip_next</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Step</span>
+          </button>
+
+          <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-pure-card text-charcoal-ink border border-warm-border hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">restart_alt</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset</span>
+          </button>
+        </div>
+
+        <div class="h-5 w-px bg-warm-border" aria-hidden="true"></div>
+
+        <!-- Speed Selector (1x, 2x) -->
+        <div class="inline-flex items-center rounded bg-light-surface-container-low border border-warm-border p-0.5" role="group" aria-label="Simulation speed">
+          <button id="speed-1x" type="button" data-speed="1" class="px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-pure-card text-charcoal-ink border border-warm-border transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm">1x</span>
+          </button>
+          <button id="speed-2x" type="button" data-speed="2" class="px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-charcoal-ink border border-transparent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm">2x</span>
+          </button>
+        </div>
+
+        <!-- Scheduling Algorithm Dropdown -->
+        <!-- COMPONENT: select-native -->
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2">
+          <span class="sr-only">Scheduling Algorithm</span>
+          <select id="algorithm-select" class="px-3 py-1.5 pr-8 rounded bg-pure-card border border-warm-border font-body text-label-lg text-charcoal-ink focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+            <option value="fcfs" selected>FCFS (First-Come, First-Served)</option>
+            <option value="sjf">SJF (Shortest Job First)</option>
+            <option value="priority">Priority (Non-Preemptive)</option>
+            <option value="rr">Round Robin (q = 2)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <!-- Workspace Body: Fixed 260px Left Sidebar + Main Content Area -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Left Sidebar (260px) -->
+      <aside class="w-full lg:w-[260px] shrink-0 bg-pure-card border-b lg:border-b-0 lg:border-r border-warm-border p-5 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-6">
+          <!-- 5 Vertical Navigation Tabs -->
+          <nav aria-label="Simulator modules">
+            <p class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider px-3 mb-2" data-design-text-token="label-sm">Subsystems</p>
+            <!-- COMPONENT: tabs-vertical -->
+            <div data-component-id="tabs-vertical" data-component-type="tabs" data-component-variant="vertical">
+              <div role="tablist" aria-label="Simulator modules" aria-orientation="vertical" class="flex flex-col gap-1">
+                <button role="tab" id="tab-overview" aria-selected="false" tabindex="-1" class="w-full text-left px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-charcoal-ink transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Overview</span>
+                </button>
+                <button role="tab" id="tab-cpu" aria-selected="true" tabindex="0" class="w-full text-left px-3 py-2 rounded font-body text-label-lg bg-light-primary-container text-light-on-primary-container border border-warm-border transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">1. CPU Scheduling</span>
+                </button>
+                <button role="tab" id="tab-memory" aria-selected="false" tabindex="-1" class="w-full text-left px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-charcoal-ink transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">2. Memory</span>
+                </button>
+                <button role="tab" id="tab-deadlock" aria-selected="false" tabindex="-1" class="w-full text-left px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-charcoal-ink transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">3. Deadlock &amp; Sync</span>
+                </button>
+                <button role="tab" id="tab-filesystem" aria-selected="false" tabindex="-1" class="w-full text-left px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-charcoal-ink transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">4. File System</span>
+                </button>
+              </div>
+            </div>
+          </nav>
+
+          <div class="h-px bg-warm-border" aria-hidden="true"></div>
+
+          <!-- Compact 'Add Process' Form -->
+          <section aria-labelledby="add-process-heading">
+            <h2 id="add-process-heading" class="font-title text-title-sm text-charcoal-ink mb-3" data-design-text-token="title-sm">Add Process</h2>
+            <form id="add-process-form" class="flex flex-col gap-3">
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Arrival</span>
+                  <input id="input-arrival" type="number" min="0" value="6" required class="w-full px-2.5 py-1.5 rounded bg-warm-canvas border border-warm-border font-mono text-mono-md text-charcoal-ink tabular-nums focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Burst</span>
+                  <input id="input-burst" type="number" min="1" max="20" value="3" required class="w-full px-2.5 py-1.5 rounded bg-warm-canvas border border-warm-border font-mono text-mono-md text-charcoal-ink tabular-nums focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Priority</span>
+                  <input id="input-priority" type="number" min="1" max="10" value="2" required class="w-full px-2.5 py-1.5 rounded bg-warm-canvas border border-warm-border font-mono text-mono-md text-charcoal-ink tabular-nums focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Memory KB</span>
+                  <input id="input-memory" type="number" min="16" step="16" value="256" required class="w-full px-2.5 py-1.5 rounded bg-warm-canvas border border-warm-border font-mono text-mono-md text-charcoal-ink tabular-nums focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+                </label>
+              </div>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+                <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">File</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-body-md text-light-on-surface-variant absolute left-2.5 pointer-events-none" aria-hidden="true">description</span>
+                  <input id="input-file" type="text" value="/bin/worker" required class="w-full pl-8 pr-2.5 py-1.5 rounded bg-warm-canvas border border-warm-border font-mono text-mono-sm text-charcoal-ink focus:border-emerald-accent focus:ring-1 focus:ring-emerald-accent focus:outline-none">
+                </div>
+              </label>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-emerald-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Add Process</span>
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <div class="pt-4 border-t border-warm-border">
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CS-340 Kernel Architecture</p>
+        </div>
+      </aside>
+
+      <!-- Main Content Area for '1. CPU Scheduling': Only 3 spacious, well-padded cards stacked cleanly -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-6 max-w-6xl">
+        <!-- Card 1: Process Lifecycle Bar -->
+        <!-- COMPONENT: card-elevated -->
+        <section aria-labelledby="lifecycle-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-card border border-warm-border rounded-md p-6 flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-4">
+            <div>
+              <h2 id="lifecycle-heading" class="font-headline text-headline-md text-charcoal-ink" data-design-text-token="headline-md">Process Lifecycle Bar</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Live queue state at the current simulation tick</p>
+            </div>
+            <span id="lifecycle-tick-badge" class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low border border-warm-border px-2.5 py-1 rounded-full tabular-nums" data-design-text-token="mono-sm">Tick 0</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <!-- Column 1: Waiting -->
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-3 min-h-[104px]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-charcoal-ink" data-design-text-token="label-md">Waiting</span>
+                <span class="w-2 h-2 rounded-full bg-amber-waiting" aria-hidden="true"></span>
+              </div>
+              <div id="col-waiting" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Column 2: Ready -->
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-3 min-h-[104px]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-charcoal-ink" data-design-text-token="label-md">Ready</span>
+                <span class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+              </div>
+              <div id="col-ready" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Column 3: CPU Running -->
+            <div class="bg-light-primary-container border border-warm-border rounded p-4 flex flex-col gap-3 min-h-[104px]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-primary-container" data-design-text-token="label-md">CPU Running</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-accent" aria-hidden="true"></span>
+              </div>
+              <div id="col-running" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Column 4: Completed -->
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-3 min-h-[104px]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-charcoal-ink" data-design-text-token="label-md">Completed</span>
+                <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_circle</span>
+              </div>
+              <div id="col-completed" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: CPU Gantt Chart -->
+        <section aria-labelledby="gantt-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-card border border-warm-border rounded-md p-6 flex flex-col gap-6">
+          <header class="flex items-center justify-between gap-4">
+            <div>
+              <h2 id="gantt-heading" class="font-headline text-headline-md text-charcoal-ink" data-design-text-token="headline-md">CPU Gantt Chart</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Execution timeline and scheduling efficiency metrics</p>
+            </div>
+            <span id="gantt-algo-label" class="font-body text-label-md text-light-on-primary-container bg-light-primary-container border border-warm-border px-2.5 py-1 rounded-full" data-design-text-token="label-md">FCFS</span>
+          </header>
+
+          <!-- Timeline Blocks + Timestamps Underneath -->
+          <div class="flex flex-col gap-2">
+            <div id="gantt-bars" class="w-full flex items-stretch gap-1 min-h-[52px]"></div>
+            <div id="gantt-ticks" class="w-full flex items-center relative h-5"></div>
+          </div>
+
+          <!-- 3 Summary Stat Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Avg Waiting Time</span>
+              <span id="stat-avg-wt" class="font-mono text-headline-md text-charcoal-ink tabular-nums" data-design-text-token="headline-md">3.40 ms</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Avg Turnaround Time</span>
+              <span id="stat-avg-tat" class="font-mono text-headline-md text-charcoal-ink tabular-nums" data-design-text-token="headline-md">6.80 ms</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-warm-border rounded p-4 flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Throughput</span>
+              <span id="stat-throughput" class="font-mono text-headline-md text-charcoal-ink tabular-nums" data-design-text-token="headline-md">0.29 proc/ms</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Results Table -->
+        <section aria-labelledby="results-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-card border border-warm-border rounded-md p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-4">
+            <div>
+              <h2 id="results-heading" class="font-headline text-headline-md text-charcoal-ink" data-design-text-token="headline-md">Results Table</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Completion Time (CT), Turnaround Time (TAT), and Waiting Time (WT)</p>
+            </div>
+          </header>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-warm-border">
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">PID</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Arrival</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Burst</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Priority</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">CT</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">TAT</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">WT</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody" class="divide-y divide-warm-border"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROCESS_STYLES = [
+        { bg: 'bg-light-primary', text: 'text-light-on-primary' },
+        { bg: 'bg-process-amber', text: 'text-charcoal-ink' },
+        { bg: 'bg-process-terracotta', text: 'text-light-on-tertiary' },
+        { bg: 'bg-process-olive', text: 'text-light-on-primary' },
+        { bg: 'bg-process-plum', text: 'text-light-on-primary' }
+      ];
+
+      let processes = [
+        { pid: 'P1', arrival: 0, burst: 4, priority: 2, memory: 256, file: '/bin/init' },
+        { pid: 'P2', arrival: 1, burst: 3, priority: 1, memory: 512, file: '/usr/bin/gcc' },
+        { pid: 'P3', arrival: 2, burst: 5, priority: 3, memory: 128, file: '/var/log/syslog' },
+        { pid: 'P4', arrival: 4, burst: 2, priority: 2, memory: 384, file: '/bin/grep' },
+        { pid: 'P5', arrival: 5, burst: 3, priority: 4, memory: 192, file: '/usr/bin/awk' }
+      ];
+
+      let currentTick = 0;
+      let speed = 1;
+      let timerId = null;
+      let currentAlgo = 'fcfs';
+
+      function computeSchedule(list, algo) {
+        const items = list.map((p, idx) => ({ ...p, idx, remaining: p.burst }));
+        const gantt = [];
+        const metrics = {};
+        let t = 0;
+        let completed = 0;
+        const n = items.length;
+
+        if (algo === 'fcfs' || algo === 'sjf' || algo === 'priority') {
+          const done = new Set();
+          while (completed < n) {
+            const avail = items.filter((p) => !done.has(p.pid) && p.arrival <= t);
+            if (avail.length === 0) {
+              const nextArrival = Math.min(...items.filter((p) => !done.has(p.pid)).map((p) => p.arrival));
+              gantt.push({ pid: 'IDLE', start: t, end: nextArrival, idx: -1 });
+              t = nextArrival;
+              continue;
+            }
+            if (algo === 'fcfs') {
+              avail.sort((a, b) => a.arrival - b.arrival || a.idx - b.idx);
+            } else if (algo === 'sjf') {
+              avail.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival || a.idx - b.idx);
+            } else {
+              avail.sort((a, b) => a.priority - b.priority || a.arrival - b.arrival || a.idx - b.idx);
+            }
+            const proc = avail[0];
+            const start = t;
+            const end = t + proc.burst;
+            gantt.push({ pid: proc.pid, start, end, idx: proc.idx });
+            t = end;
+            done.add(proc.pid);
+            completed++;
+            const tat = end - proc.arrival;
+            const wt = tat - proc.burst;
+            metrics[proc.pid] = { ct: end, tat, wt };
+          }
+        } else {
+          // Round Robin (q = 2)
+          const q = 2;
+          const queue = [];
+          const inQueue = new Set();
+          const sorted = [...items].sort((a, b) => a.arrival - b.arrival || a.idx - b.idx);
+
+          while (completed < n) {
+            sorted.forEach((p) => {
+              if (p.arrival <= t && p.remaining > 0 && !inQueue.has(p.pid)) {
+                queue.push(p);
+                inQueue.add(p.pid);
+              }
+            });
+
+            if (queue.length === 0) {
+              const nextArrival = Math.min(...sorted.filter((p) => p.remaining > 0).map((p) => p.arrival));
+              gantt.push({ pid: 'IDLE', start: t, end: nextArrival, idx: -1 });
+              t = nextArrival;
+              continue;
+            }
+
+            const proc = queue.shift();
+            const run = Math.min(q, proc.remaining);
+            const start = t;
+            const end = t + run;
+            gantt.push({ pid: proc.pid, start, end, idx: proc.idx });
+            t = end;
+            proc.remaining -= run;
+
+            sorted.forEach((p) => {
+              if (p.arrival <= t && p.remaining > 0 && !inQueue.has(p.pid)) {
+                queue.push(p);
+                inQueue.add(p.pid);
+              }
+            });
+
+            if (proc.remaining > 0) {
+              queue.push(proc);
+            } else {
+              completed++;
+              const tat = end - proc.arrival;
+              const wt = tat - proc.burst;
+              metrics[proc.pid] = { ct: end, tat, wt };
+            }
+          }
+        }
+
+        const totalTime = gantt.length ? gantt[gantt.length - 1].end : 0;
+        return { gantt, metrics, totalTime };
+      }
+
+      function render() {
+        const { gantt, metrics, totalTime } = computeSchedule(processes, currentAlgo);
+        if (currentTick > totalTime) currentTick = totalTime;
+
+        document.getElementById('clock-pill').textContent = `T = ${currentTick}`;
+        document.getElementById('lifecycle-tick-badge').textContent = `Tick ${currentTick} / ${totalTime}`;
+
+        const algoNames = { fcfs: 'FCFS', sjf: 'SJF', priority: 'Priority', rr: 'Round Robin (q=2)' };
+        document.getElementById('gantt-algo-label').textContent = algoNames[currentAlgo];
+
+        // 1. Lifecycle Columns
+        const activeBlock = gantt.find((b) => currentTick >= b.start && currentTick < b.end);
+        const runningPid = activeBlock && activeBlock.pid !== 'IDLE' ? activeBlock.pid : null;
+
+        const waiting = [];
+        const ready = [];
+        const running = [];
+        const completedList = [];
+
+        processes.forEach((p, idx) => {
+          const m = metrics[p.pid];
+          if (p.pid === runningPid) {
+            running.push({ p, idx });
+          } else if (m && currentTick >= m.ct) {
+            completedList.push({ p, idx });
+          } else if (p.arrival > currentTick) {
+            waiting.push({ p, idx });
+          } else {
+            ready.push({ p, idx });
+          }
+        });
+
+        function renderPills(elId, list, variant) {
+          const el = document.getElementById(elId);
+          el.innerHTML = '';
+          if (list.length === 0) {
+            const empty = document.createElement('span');
+            empty.className = 'font-body text-body-sm text-light-on-surface-variant';
+            empty.textContent = 'None';
+            el.appendChild(empty);
+            return;
+          }
+          list.forEach(({ p }) => {
+            const pill = document.createElement('span');
+            if (variant === 'waiting') {
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-amber-waiting font-mono text-mono-sm tabular-nums';
+            } else if (variant === 'running') {
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full bg-pure-card text-light-primary border border-emerald-accent font-mono text-mono-sm font-semibold tabular-nums';
+            } else if (variant === 'completed') {
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full bg-pure-card text-light-on-surface-variant border border-warm-border font-mono text-mono-sm tabular-nums';
+            } else {
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full bg-pure-card text-charcoal-ink border border-warm-border font-mono text-mono-sm tabular-nums';
+            }
+            pill.textContent = p.pid;
+            el.appendChild(pill);
+          });
+        }
+
+        renderPills('col-waiting', waiting, 'waiting');
+        renderPills('col-ready', ready, 'ready');
+        renderPills('col-running', running, 'running');
+        renderPills('col-completed', completedList, 'completed');
+
+        // 2. Gantt Chart
+        const barsEl = document.getElementById('gantt-bars');
+        const ticksEl = document.getElementById('gantt-ticks');
+        barsEl.innerHTML = '';
+        ticksEl.innerHTML = '';
+
+        gantt.forEach((block) => {
+          const duration = block.end - block.start;
+          const pct = totalTime > 0 ? (duration / totalTime) * 100 : 0;
+          const bar = document.createElement('div');
+          const style = block.idx >= 0 ? PROCESS_STYLES[block.idx % PROCESS_STYLES.length] : { bg: 'bg-light-surface-container', text: 'text-light-on-surface-variant' };
+          const isCurrent = currentTick >= block.start && currentTick < block.end;
+          bar.style.width = `${pct}%`;
+          bar.className = `h-12 rounded-sm flex items-center justify-center font-mono text-mono-md tabular-nums transition-opacity duration-state-change ${style.bg} ${style.text} ${isCurrent ? 'ring-2 ring-charcoal-ink ring-offset-2 ring-offset-pure-card' : ''}`;
+          bar.textContent = block.pid;
+          barsEl.appendChild(bar);
+        });
+
+        // Timestamps underneath
+        const tickPoints = [0, ...gantt.map((b) => b.end)];
+        tickPoints.forEach((tp) => {
+          const leftPct = totalTime > 0 ? (tp / totalTime) * 100 : 0;
+          const tick = document.createElement('span');
+          tick.style.left = `${leftPct}%`;
+          tick.className = 'absolute -translate-x-1/2 font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          if (tp === 0) tick.className = 'absolute left-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          if (tp === totalTime) tick.className = 'absolute right-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          tick.textContent = String(tp);
+          ticksEl.appendChild(tick);
+        });
+
+        // 3 Summary Stat Boxes
+        const n = processes.length || 1;
+        const avgWt = processes.reduce((s, p) => s + metrics[p.pid].wt, 0) / n;
+        const avgTat = processes.reduce((s, p) => s + metrics[p.pid].tat, 0) / n;
+        const throughput = totalTime > 0 ? n / totalTime : 0;
+        document.getElementById('stat-avg-wt').textContent = `${avgWt.toFixed(2)} ms`;
+        document.getElementById('stat-avg-tat').textContent = `${avgTat.toFixed(2)} ms`;
+        document.getElementById('stat-throughput').textContent = `${throughput.toFixed(2)} proc/ms`;
+
+        // 3. Results Table
+        const tbody = document.getElementById('results-tbody');
+        tbody.innerHTML = '';
+        processes.forEach((p, idx) => {
+          const m = metrics[p.pid];
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          const dotColor = PROCESS_STYLES[idx % PROCESS_STYLES.length].bg;
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${dotColor}" aria-hidden="true"></span>
+                <span data-design-text-token="mono-md">${p.pid}</span>
+              </span>
+            </td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${p.arrival}</span></td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${p.burst}</span></td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${p.priority}</span></td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${m.ct}</span></td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${m.tat}</span></td>
+            <td class="py-3 px-4 font-mono text-mono-md text-charcoal-ink tabular-nums text-right"><span data-design-text-token="mono-md">${m.wt}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      document.getElementById('btn-play').addEventListener('click', () => {
+        stopTimer();
+        const { totalTime } = computeSchedule(processes, currentAlgo);
+        if (currentTick >= totalTime) currentTick = 0;
+        timerId = setInterval(() => {
+          const { totalTime: maxT } = computeSchedule(processes, currentAlgo);
+          if (currentTick < maxT) {
+            currentTick++;
+            render();
+          } else {
+            stopTimer();
+          }
+        }, speed === 2 ? 450 : 900);
+      });
+
+      document.getElementById('btn-pause').addEventListener('click', stopTimer);
+
+      document.getElementById('btn-step').addEventListener('click', () => {
+        stopTimer();
+        const { totalTime } = computeSchedule(processes, currentAlgo);
+        if (currentTick < totalTime) {
+          currentTick++;
+          render();
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        stopTimer();
+        currentTick = 0;
+        render();
+      });
+
+      [document.getElementById('speed-1x'), document.getElementById('speed-2x')].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speed = Number(btn.dataset.speed);
+          document.getElementById('speed-1x').className = speed === 1
+            ? 'px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-pure-card text-charcoal-ink border border-warm-border transition-colors duration-state-change ease-state-change'
+            : 'px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-charcoal-ink border border-transparent transition-colors duration-state-change ease-state-change';
+          document.getElementById('speed-2x').className = speed === 2
+            ? 'px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-pure-card text-charcoal-ink border border-warm-border transition-colors duration-state-change ease-state-change'
+            : 'px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-charcoal-ink border border-transparent transition-colors duration-state-change ease-state-change';
+        });
+      });
+
+      document.getElementById('algorithm-select').addEventListener('change', (e) => {
+        stopTimer();
+        currentAlgo = e.target.value;
+        currentTick = 0;
+        render();
+      });
+
+      document.getElementById('add-process-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const arrival = Math.max(0, Number(document.getElementById('input-arrival').value) || 0);
+        const burst = Math.max(1, Number(document.getElementById('input-burst').value) || 1);
+        const priority = Math.max(1, Number(document.getElementById('input-priority').value) || 1);
+        const memory = Math.max(16, Number(document.getElementById('input-memory').value) || 128);
+        const file = document.getElementById('input-file').value.trim() || '/bin/task';
+        const nextNum = processes.length + 1;
+        processes.push({ pid: `P${nextNum}`, arrival, burst, priority, memory, file });
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

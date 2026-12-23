@@ -1,0 +1,6 @@
+node_modules/
+os-simulator/node_modules/
+os-simulator/.design-backup/
+.vscode/
+~$*
+*.zip

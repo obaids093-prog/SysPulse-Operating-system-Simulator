@@ -1,0 +1,1919 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SysPulse — Operating System Simulation Tool</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald': '#10B981',
+        'indigo': '#6366F1',
+        'amber': '#F59E0B',
+        'rose': '#F43F5E',
+        'sky': '#0EA5E9',
+        'navy-text': '#0F172A',
+        'aurora-mint': '#A7F3D0',
+        'aurora-sky': '#BAE6FD',
+        'aurora-lavender': '#DDD6FE',
+        'aurora-peach': '#FED7AA',
+        'dark-navy': '#0B1020',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6CF8BB',
+        'light-on-secondary-container': '#00714D',
+        'light-tertiary': '#004D70',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006693',
+        'light-on-tertiary-container': '#B8E0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#4EDEA3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#00A572',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#006693',
+        'dark-on-tertiary-container': '#B8E0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1020',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111936',
+        'dark-surface-dim': '#0B1020',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B17',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'key-press': '90ms',
+        'card-enter': '420ms',
+        'tab-slide': '280ms',
+        'liquid-fill': '500ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'card-enter': '0ms',
+        'tab-slide': '0ms',
+        'liquid-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'tab-slide': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'liquid-fill': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Living Aurora Mesh Background */
+    .aurora-bg {
+      background-color: #F4F9F9;
+      background-image:
+        radial-gradient(at 10% 15%, rgba(167, 243, 208, 0.72) 0px, transparent 52%),
+        radial-gradient(at 88% 12%, rgba(186, 230, 253, 0.75) 0px, transparent 50%),
+        radial-gradient(at 78% 82%, rgba(221, 214, 254, 0.72) 0px, transparent 52%),
+        radial-gradient(at 15% 85%, rgba(254, 215, 170, 0.68) 0px, transparent 50%);
+      background-size: 140% 140%;
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+    }
+    html.dark .aurora-bg {
+      background-color: #0B1020;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(16, 185, 129, 0.24) 0px, transparent 48%),
+        radial-gradient(at 85% 15%, rgba(99, 102, 241, 0.28) 0px, transparent 50%),
+        radial-gradient(at 78% 85%, rgba(217, 70, 239, 0.22) 0px, transparent 50%),
+        radial-gradient(at 18% 82%, rgba(14, 165, 233, 0.18) 0px, transparent 46%);
+    }
+    @keyframes auroraDrift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 60% 40%; }
+      100% { background-position: 20% 80%; }
+    }
+
+    /* Faint Circuit Board Pattern */
+    .circuit-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F172A' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M10 10h30v20h20M70 10v30h30M10 70h25v35M60 60h40v25M35 105h45'/%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3Ccircle cx='60' cy='30' r='2.5'/%3E%3Ccircle cx='100' cy='40' r='2.5'/%3E%3Ccircle cx='60' cy='60' r='2.5'/%3E%3Ccircle cx='100' cy='85' r='2.5'/%3E%3Ccircle cx='80' cy='105' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    html.dark .circuit-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M10 10h30v20h20M70 10v30h30M10 70h25v35M60 60h40v25M35 105h45'/%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3Ccircle cx='60' cy='30' r='2.5'/%3E%3Ccircle cx='100' cy='40' r='2.5'/%3E%3Ccircle cx='60' cy='60' r='2.5'/%3E%3Ccircle cx='100' cy='85' r='2.5'/%3E%3Ccircle cx='80' cy='105' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Floating Glass Bubbles */
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+      50% { transform: translateY(-22px) translateX(10px) scale(1.04); }
+    }
+    .glass-bubble {
+      animation: floatBubble 12s ease-in-out infinite;
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 36px -10px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease;
+    }
+    html.dark .glass-card {
+      background: rgba(17, 25, 54, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Staggered Entrance */
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-card {
+      animation: cardEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Gradient Accent Word */
+    .gradient-accent {
+      background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 55%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    html.dark .gradient-accent {
+      background: linear-gradient(135deg, #38BDF8 0%, #A5B4FC 55%, #4EDEA3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* 3D Tactile Key Buttons */
+    .key-3d {
+      position: relative;
+      overflow: hidden;
+      transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms ease, filter 120ms ease;
+      user-select: none;
+    }
+    .key-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+    }
+    .key-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .key-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .key-emerald {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      color: #06281E;
+      box-shadow: 0 5px 0 #047857, 0 10px 20px -4px rgba(16, 185, 129, 0.35);
+    }
+    .key-emerald:active:not(:disabled) {
+      box-shadow: 0 2px 0 #047857, 0 4px 10px -2px rgba(16, 185, 129, 0.3);
+    }
+
+    .key-slate {
+      background: linear-gradient(180deg, #F1F5F9 0%, #CBD5E1 100%);
+      color: #334155;
+      box-shadow: 0 5px 0 #94A3B8, 0 8px 16px -4px rgba(15, 23, 42, 0.12);
+    }
+    .key-slate:active:not(:disabled) {
+      box-shadow: 0 2px 0 #94A3B8, 0 4px 8px -2px rgba(15, 23, 42, 0.1);
+    }
+    html.dark .key-slate {
+      background: linear-gradient(180deg, #334155 0%, #1E293B 100%);
+      color: #E2E8F0;
+      box-shadow: 0 5px 0 #0F172A, 0 8px 18px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    .key-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      color: #291500;
+      box-shadow: 0 5px 0 #B45309, 0 10px 20px -4px rgba(245, 158, 11, 0.35);
+    }
+    .key-amber:active:not(:disabled) {
+      box-shadow: 0 2px 0 #B45309, 0 4px 10px -2px rgba(245, 158, 11, 0.3);
+    }
+
+    .key-indigo {
+      background: linear-gradient(180deg, #6366F1 0%, #4338CA 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #312E81, 0 10px 20px -4px rgba(99, 102, 241, 0.4);
+    }
+    .key-indigo:active:not(:disabled) {
+      box-shadow: 0 2px 0 #312E81, 0 4px 10px -2px rgba(99, 102, 241, 0.35);
+    }
+
+    .key-rose {
+      background: linear-gradient(180deg, #E11D48 0%, #BE123C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #881337, 0 10px 20px -4px rgba(225, 29, 72, 0.35);
+    }
+    .key-rose:active:not(:disabled) {
+      box-shadow: 0 2px 0 #881337, 0 4px 10px -2px rgba(225, 29, 72, 0.3);
+    }
+
+    .key-navy {
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #020617, 0 10px 20px -4px rgba(15, 23, 42, 0.35);
+    }
+    .key-navy:active:not(:disabled) {
+      box-shadow: 0 2px 0 #020617, 0 4px 10px -2px rgba(15, 23, 42, 0.3);
+    }
+
+    .key-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+      color: #042030;
+      box-shadow: 0 5px 0 #0369A1, 0 10px 20px -4px rgba(14, 165, 233, 0.35);
+    }
+    .key-sky:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0369A1, 0 4px 10px -2px rgba(14, 165, 233, 0.3);
+    }
+
+    /* Ripple Effect */
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+    .ripple-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 450ms ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Running Capsule Bob */
+    @keyframes capsuleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .capsule-running {
+      animation: capsuleBob 1.5s ease-in-out infinite;
+    }
+
+    /* Doorbell Wiggle for Page Fault */
+    @keyframes doorbellWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg); }
+      40% { transform: rotate(7deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(4deg); }
+    }
+    .fault-wiggle {
+      animation: doorbellWiggle 480ms ease-in-out;
+    }
+
+    /* Page Flip Card */
+    .flip-card {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover {
+      transform: translateY(-3px) rotateX(6deg);
+    }
+
+    /* 3D Disk Cube */
+    .disk-cube {
+      transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease;
+    }
+    .disk-cube:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    /* Blinking Terminal Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 1s step-end infinite;
+    }
+
+    /* Tab Panel Transition */
+    @keyframes tabPanelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel-active {
+      animation: tabPanelIn 280ms cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+
+    /* 3D Motherboard Perspective */
+    .motherboard-stage {
+      perspective: 1100px;
+    }
+    .motherboard-slab {
+      transform: rotateX(22deg) rotateZ(-4deg);
+      transform-style: preserve-3d;
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .motherboard-slab:hover {
+      transform: rotateX(16deg) rotateZ(-1deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-bg, .glass-bubble, .capsule-running, .stagger-card, .tab-panel-active, .cursor-blink {
+        animation: none !important;
+      }
+      .key-3d, .glass-card, .disk-cube, .flip-card, .motherboard-slab {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] aurora-bg text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-indigo/20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Faint Circuit Board Overlay + Floating Glass Bubbles + Parallax 3D Chips/Gears -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute inset-0 circuit-pattern"></div>
+
+    <!-- Translucent Glass Bubbles -->
+    <div class="glass-bubble absolute top-20 left-[6%] w-24 h-24 rounded-full bg-light-surface/35 dark:bg-indigo/10 border border-light-surface/70 dark:border-white/10 backdrop-blur-sm shadow-lg" style="animation-delay: 0s;"></div>
+    <div class="glass-bubble absolute top-64 right-[8%] w-32 h-32 rounded-full bg-aurora-sky/35 dark:bg-emerald/10 border border-light-surface/70 dark:border-white/10 backdrop-blur-sm shadow-lg" style="animation-delay: -4s;"></div>
+    <div class="glass-bubble absolute bottom-32 left-[14%] w-20 h-20 rounded-full bg-aurora-lavender/40 dark:bg-indigo/15 border border-light-surface/70 dark:border-white/10 backdrop-blur-sm shadow-lg" style="animation-delay: -7s;"></div>
+
+    <!-- Parallax 3D Chip & Gear Shapes -->
+    <div id="parallax-chip-1" class="absolute top-36 right-[18%] opacity-30 dark:opacity-25 transition-transform duration-200 ease-out">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <rect x="12" y="12" width="32" height="32" rx="8" fill="url(#chipGrad1)" stroke="white" stroke-width="1.5"></rect>
+        <rect x="19" y="19" width="18" height="18" rx="4" fill="#0F172A" fill-opacity="0.18"></rect>
+        <path d="M20 6v6M28 6v6M36 6v6M20 44v6M28 44v6M36 44v6M6 20h6M6 28h6M6 36h6M44 20h6M44 28h6M44 36h6" stroke="#6366F1" stroke-width="2" stroke-linecap="round"></path>
+        <defs><linearGradient id="chipGrad1" x1="12" y1="12" x2="44" y2="44"><stop stop-color="#BAE6FD"></stop><stop offset="1" stop-color="#DDD6FE"></stop></linearGradient></defs>
+      </svg>
+    </div>
+    <div id="parallax-gear-1" class="absolute bottom-44 right-[12%] opacity-25 dark:opacity-20 transition-transform duration-200 ease-out">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <path d="M32 18a14 14 0 100 28 14 14 0 000-28zm0 21a7 7 0 110-14 7 7 0 010 14z" fill="#10B981"></path>
+        <path d="M29 6h6l1.5 6.5a20 20 0 015.4 2.2l5.7-3.4 4.2 4.2-3.4 5.7a20 20 0 012.2 5.4L57 29v6l-6.5 1.5a20 20 0 01-2.2 5.4l3.4 5.7-4.2 4.2-5.7-3.4a20 20 0 01-5.4 2.2L35 58h-6l-1.5-6.5a20 20 0 01-5.4-2.2l-5.7 3.4-4.2-4.2 3.4-5.7a20 20 0 01-2.2-5.4L7 35v-6l6.5-1.5a20 20 0 012.2-5.4l-3.4-5.7 4.2-4.2 5.7 3.4a20 20 0 015.4-2.2L29 6z" stroke="#0EA5E9" stroke-width="1.5" fill="rgba(167,243,208,0.45)"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main 1440px Desktop Shell -->
+  <div class="relative z-10 max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+
+    <!-- Top Control Bar -->
+    <header class="glass-card rounded-xl px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md stagger-card" style="animation-delay: 0ms;">
+      <!-- Brand + Live Clock -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-emerald to-indigo flex items-center justify-center text-light-on-primary shadow-md shadow-indigo/25">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+          </div>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">SysPulse</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-dark-navy text-emerald border border-emerald/30 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+          <span id="global-clock" class="font-mono text-mono-sm tabular-nums">T=000</span>
+        </div>
+      </div>
+
+      <!-- 3D Tactile Transport Controls -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button id="btn-play" type="button" onclick="simPlay()" class="key-3d key-emerald inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span>Play</span>
+        </button>
+        <button id="btn-pause" type="button" onclick="simPause()" class="key-3d key-slate inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+          <span>Pause</span>
+        </button>
+        <button id="btn-step" type="button" onclick="simStep()" class="key-3d key-amber inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+          <span>Step</span>
+        </button>
+        <button id="btn-run-all" type="button" onclick="simRunAll()" class="key-3d key-indigo inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">fast_forward</span>
+          <span>Run All</span>
+        </button>
+        <button id="btn-reset" type="button" onclick="simReset()" class="key-3d key-rose inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span>Reset</span>
+        </button>
+
+        <!-- Physical Sliding Speed Toggle (1x 2x 4x) -->
+        <div class="relative inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant shadow-inner ml-1" role="group" aria-label="Simulation speed">
+          <div id="speed-thumb" class="absolute top-1 bottom-1 left-1 w-9 rounded-full bg-gradient-to-b from-indigo to-light-primary shadow-md transition-transform duration-tab-slide"></div>
+          <button type="button" onclick="setSpeed(1, 0)" class="speed-btn relative z-10 w-9 py-1 text-center font-mono text-mono-sm text-light-on-primary transition-colors">1x</button>
+          <button type="button" onclick="setSpeed(2, 1)" class="speed-btn relative z-10 w-9 py-1 text-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors">2x</button>
+          <button type="button" onclick="setSpeed(4, 2)" class="speed-btn relative z-10 w-9 py-1 text-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors">4x</button>
+        </div>
+      </div>
+
+      <!-- Preset, Algorithm, Report, Sound, Theme -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <select id="preset-select" onchange="changePreset(this.value)" aria-label="Scenario preset" class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm py-2 pl-3 pr-8 shadow-sm focus:ring-2 focus:ring-indigo">
+          <option value="a1">A1: Convoy &amp; Scheduling ...</option>
+          <option value="a2">A2: Circular File Deadlock</option>
+          <option value="a3">A3: Memory Fragmentation</option>
+          <option value="a4">A4: Priority Inversion</option>
+        </select>
+        <select id="algo-select" onchange="changeAlgo(this.value)" aria-label="Scheduling algorithm" class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm py-2 pl-3 pr-8 shadow-sm focus:ring-2 focus:ring-indigo">
+          <option value="FCFS">FCFS (First-Come, First-Served)</option>
+          <option value="SJF">SJF (Shortest Job First)</option>
+          <option value="SRTF">SRTF (Preemptive SJF)</option>
+          <option value="RR">Round Robin (Q=2)</option>
+          <option value="PRIORITY">Priority (Non-Preemptive)</option>
+          <option value="MLQ">MLQ (Multi-Level Queue)</option>
+        </select>
+        <button type="button" onclick="openReportModal()" class="key-3d key-navy inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <span>Report</span>
+        </button>
+        <button id="btn-sound" type="button" onclick="toggleSound()" aria-label="Toggle sound effects" class="key-3d key-slate w-10 h-10 rounded-full inline-flex items-center justify-center">
+          <span id="sound-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+        <button id="btn-theme" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="key-3d key-amber w-10 h-10 rounded-full inline-flex items-center justify-center">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Tab Pill Navigation with Sliding 3D Indicator -->
+    <nav class="glass-card rounded-full p-1.5 flex items-center gap-1 w-fit stagger-card" style="animation-delay: 50ms;" role="tablist" aria-label="SysPulse Modules">
+      <button role="tab" id="tab-0" aria-selected="false" aria-controls="panel-0" onclick="switchTab(0)" class="tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">
+        <span class="w-2 h-2 rounded-full bg-sky"></span>
+        <span>0. 3D Cockpit</span>
+      </button>
+      <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" onclick="switchTab(1)" class="tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 bg-gradient-to-b from-indigo to-light-primary text-light-on-primary border-b-[4px] border-b-light-primary shadow-md shadow-indigo/30 transition-all">
+        <span class="w-2 h-2 rounded-full bg-emerald"></span>
+        <span>1. CPU Scheduling</span>
+      </button>
+      <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)" class="tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">
+        <span class="w-2 h-2 rounded-full bg-indigo"></span>
+        <span>2. Memory (RAM)</span>
+      </button>
+      <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)" class="tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">
+        <span class="w-2 h-2 rounded-full bg-rose"></span>
+        <span>3. Deadlock &amp; Sync</span>
+      </button>
+      <button role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" onclick="switchTab(4)" class="tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">
+        <span class="w-2 h-2 rounded-full bg-amber"></span>
+        <span>4. File System</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 0: 3D COCKPIT                                                     -->
+    <!-- ===================================================================== -->
+    <section id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden class="flex flex-col gap-gutter-lg">
+      <div class="glass-card rounded-xl p-gutter-lg stagger-card">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-sky to-indigo flex items-center justify-center text-light-on-primary shadow-lg shadow-sky/30">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                3D Motherboard <span class="gradient-accent">Cockpit</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Interactive hardware topology with studio lighting, reflective floor, and live subsystem telemetry
+              </p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-1.5 rounded-full bg-emerald/15 text-light-secondary dark:text-dark-secondary font-mono text-mono-sm border border-emerald/30">
+            STUDIO 3D ONLINE
+          </span>
+        </div>
+
+        <!-- 3D Motherboard Stage with Studio Lighting & Reflective Floor -->
+        <div class="motherboard-stage relative rounded-xl p-gutter-xl bg-gradient-to-b from-light-surface-container-low/80 via-light-surface/60 to-light-surface-container/80 dark:from-dark-surface-container-lowest dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-white/10 overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
+          <!-- Studio Overhead Soft Spotlight -->
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] rounded-full bg-white/70 dark:bg-indigo/25 blur-3xl pointer-events-none"></div>
+
+          <!-- 3D Motherboard Slab -->
+          <div class="motherboard-slab relative w-full max-w-4xl rounded-xl p-gutter-lg bg-gradient-to-br from-light-surface-container-lowest via-light-surface-container-low to-light-surface-container dark:from-dark-surface-container-high dark:via-dark-surface-container dark:to-dark-surface-container-lowest border border-white/90 dark:border-indigo/30 shadow-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <!-- CPU Socket -->
+              <button type="button" onclick="switchTab(1)" class="text-left p-gutter-md rounded-lg bg-gradient-to-br from-emerald/15 to-sky/10 border border-emerald/40 hover:border-emerald shadow-md transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">CPU Socket</span>
+                  <span class="material-symbols-outlined text-emerald group-hover:scale-110 transition-transform" aria-hidden="true">memory</span>
+                </div>
+                <p id="cockpit-cpu-status" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">IDLE</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Click to inspect CPU Scheduling</p>
+              </button>
+
+              <!-- RAM DIMM Slots -->
+              <button type="button" onclick="switchTab(2)" class="text-left p-gutter-md rounded-lg bg-gradient-to-br from-indigo/15 to-sky/10 border border-indigo/40 hover:border-indigo shadow-md transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">RAM Tower</span>
+                  <span class="material-symbols-outlined text-indigo group-hover:scale-110 transition-transform" aria-hidden="true">sd_card</span>
+                </div>
+                <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">1700 KB</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">5 Dynamic Apartment Blocks</p>
+              </button>
+
+              <!-- Disk Storage Controller -->
+              <button type="button" onclick="switchTab(4)" class="text-left p-gutter-md rounded-lg bg-gradient-to-br from-amber/15 to-rose/10 border border-amber/40 hover:border-amber shadow-md transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-sm uppercase text-amber">Disk Warehouse</span>
+                  <span class="material-symbols-outlined text-amber group-hover:scale-110 transition-transform" aria-hidden="true">storage</span>
+                </div>
+                <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">16 / 32 BLK</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Contiguous · 7.2 ms avg</p>
+              </button>
+            </div>
+
+            <!-- Bus Trace & Deadlock Bridge -->
+            <div class="mt-gutter-md p-gutter-md rounded-lg bg-dark-navy/90 text-light-on-primary border border-indigo/30 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald animate-pulse"></span>
+                <span class="font-mono text-mono-md">SYSTEM BUS: 64-BIT · NARROW BRIDGE CLEAR</span>
+              </div>
+              <button type="button" onclick="switchTab(3)" class="key-3d key-indigo px-gutter-md py-1.5 rounded-md font-label text-label-sm">
+                Open Deadlock &amp; Sync
+              </button>
+            </div>
+          </div>
+
+          <!-- Reflective Studio Floor -->
+          <div class="w-full max-w-4xl h-10 mt-2 rounded-b-xl bg-gradient-to-b from-indigo/15 via-sky/10 to-transparent blur-sm opacity-75 pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: CPU SCHEDULING (DEFAULT ACTIVE)                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="flex flex-col gap-gutter-lg tab-panel-active">
+      <!-- Status Banner -->
+      <div class="glass-card rounded-xl px-gutter-lg py-gutter-md flex items-center gap-gutter-md stagger-card" style="animation-delay: 80ms;">
+        <div class="w-10 h-10 rounded-md bg-gradient-to-br from-dark-navy to-indigo flex items-center justify-center text-light-on-primary shadow-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        </div>
+        <div>
+          <p id="status-banner-title" class="font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface">
+            SYSTEM STANDBY (T=000)
+          </p>
+          <p id="status-banner-sub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Click Play (live animation), Step (1 second at a time), or Run All (instant complete output).
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 1: Process Hardware Lifecycle -->
+      <article class="glass-card rounded-xl p-gutter-lg stagger-card" style="animation-delay: 120ms;">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-sky flex items-center justify-center text-navy-text shadow-md shadow-emerald/25">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_tree</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Process Hardware <span class="gradient-accent">Lifecycle</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Not Arrived, Waiting/Blocked, Ready Queue, CPU Core, and Terminated
+              </p>
+            </div>
+          </div>
+          <span id="lifecycle-time-badge" class="px-gutter-md py-1.5 rounded-md bg-dark-navy text-emerald font-mono text-mono-sm tabular-nums shadow-inner">T = 0</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 min-h-[116px] flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Not Arrived</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-light-outline"></span>
+            </div>
+            <div id="lane-not-arrived" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 min-h-[116px] flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Waiting / Blocked</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber"></span>
+            </div>
+            <div id="lane-waiting" class="flex flex-wrap gap-2">
+              <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">Empty</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 min-h-[116px] flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ready Queue</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo"></span>
+            </div>
+            <div id="lane-ready" class="flex flex-wrap gap-2">
+              <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">Empty</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-emerald/10 dark:bg-emerald/15 border border-emerald/40 min-h-[116px] flex flex-col gap-gutter-sm shadow-inner">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-secondary dark:text-dark-secondary">CPU Core</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald animate-pulse"></span>
+            </div>
+            <div id="lane-cpu" class="flex flex-wrap gap-2">
+              <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">Empty</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 min-h-[116px] flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Terminated</span>
+              <span class="material-symbols-outlined text-body-md text-emerald" aria-hidden="true">check_circle</span>
+            </div>
+            <div id="lane-terminated" class="flex flex-wrap gap-2">
+              <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">Empty</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: CPU Gantt Chart -->
+      <article class="glass-card rounded-xl p-gutter-lg stagger-card" style="animation-delay: 160ms;">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-amber to-rose flex items-center justify-center text-light-on-primary shadow-md shadow-amber/25">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                CPU Gantt <span class="gradient-accent">Chart</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Execution timeline and scheduling performance metrics
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="gantt-algo-badge" class="px-3 py-1.5 rounded-md bg-dark-navy text-sky font-mono text-mono-sm">FCFS</span>
+            <button type="button" onclick="openCompareModal()" class="key-3d key-amber inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+              <span>Compare All 6</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Raised Glossy Gantt Bricks Container -->
+        <div id="gantt-track" class="min-h-[76px] p-gutter-md rounded-lg bg-light-surface-container-low/75 dark:bg-dark-surface-container/80 border border-dashed border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-1.5 overflow-x-auto mb-gutter-md">
+          <span class="w-full text-center font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Click Play, Step, or Instant Run to generate the Gantt timeline.
+          </span>
+        </div>
+
+        <!-- 3 Metric Cards with Circular Ring Gauges -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-emerald/10 dark:bg-emerald/15 border border-emerald/30 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Avg Waiting Time</p>
+              <p id="metric-avg-wt" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">—</p>
+            </div>
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(16,185,129,0.2)" stroke-width="5"></circle>
+              <circle id="ring-wt" cx="24" cy="24" r="19" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" class="transition-all duration-500"></circle>
+            </svg>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-amber/10 dark:bg-amber/15 border border-amber/30 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant dark:text-amber">Avg Turnaround Time</p>
+              <p id="metric-avg-tat" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">—</p>
+            </div>
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(245,158,11,0.2)" stroke-width="5"></circle>
+              <circle id="ring-tat" cx="24" cy="24" r="19" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" class="transition-all duration-500"></circle>
+            </svg>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-indigo/10 dark:bg-indigo/15 border border-indigo/30 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-light-primary dark:text-dark-primary">Throughput</p>
+              <p id="metric-throughput" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">0.00 proc/ms</p>
+            </div>
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(99,102,241,0.2)" stroke-width="5"></circle>
+              <circle id="ring-tp" cx="24" cy="24" r="19" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" class="transition-all duration-500"></circle>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Process Table & Control -->
+      <article class="glass-card rounded-xl p-gutter-lg stagger-card" style="animation-delay: 200ms;">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-indigo to-sky flex items-center justify-center text-light-on-primary shadow-md shadow-indigo/25">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">table_rows</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Process Table &amp; <span class="gradient-accent">Control</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Required Files, Memory, State, CT/TAT/WT, and manual Kill control
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="terminated-counter" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums mr-2">0 / 4 Terminated</span>
+            <button type="button" onclick="simReset()" class="key-3d key-slate inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+              <span>Restore Preset</span>
+            </button>
+            <button type="button" onclick="clearAllProcesses()" class="key-3d key-rose inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete_sweep</span>
+              <span>Clear All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="overflow-x-auto rounded-lg bg-light-surface/60 dark:bg-dark-surface-container/60 border border-light-surface dark:border-white/10">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <th class="py-3 px-4 font-label text-label-sm uppercase">PID</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">ARR</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">BURST</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">PRIO</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">MEM KB</th>
+                <th class="py-3 px-4 font-label text-label-sm uppercase">FILES (HOLD/NEED)</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-center">STATE</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">CT</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">TAT</th>
+                <th class="py-3 px-3 font-label text-label-sm uppercase text-right">WT</th>
+                <th class="py-3 px-4 font-label text-label-sm uppercase text-right">ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="process-table-body" class="divide-y divide-light-outline-variant/30 dark:divide-dark-outline-variant/40">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Card 4: Live Assignment Output Console -->
+      <article class="glass-card rounded-xl p-gutter-lg stagger-card" style="animation-delay: 240ms;">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-dark-navy to-indigo flex items-center justify-center text-emerald shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Live Assignment Output <span class="gradient-accent">Console</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Real-time assignment output with exact TAT &amp; WT math
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="openReportModal()" class="key-3d key-slate inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            <span>Full A1–A4 Report</span>
+          </button>
+        </header>
+
+        <div class="rounded-lg bg-dark-navy/95 backdrop-blur-xl border border-indigo/30 p-gutter-md font-mono text-mono-md text-light-inverse-on-surface shadow-inner space-y-2">
+          <div id="console-summary" class="text-sky tabular-nums">
+            ALGORITHM: FCFS   AVG WT: — ms   AVG TAT: — ms   THROUGHPUT: 0.00 p/ms
+          </div>
+          <div id="console-gantt" class="text-light-outline-variant">
+            GANTT: (Press Play, Step, or Instant Run to generate output)
+          </div>
+          <div id="console-logs" class="text-amber space-y-1 max-h-32 overflow-y-auto">
+            <div>[T=0] Kernel initialized (FCFS | FIRST_FIT) with 4 process(es).<span class="cursor-blink inline-block w-2 h-4 bg-emerald ml-1 align-middle"></span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MEMORY (RAM)                                                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden class="flex flex-col gap-gutter-lg">
+      <!-- RAM Apartment Tower -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-amber to-emerald flex items-center justify-center text-navy-text shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">domain</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                RAM Apartment <span class="gradient-accent">Tower</span> (Dynamic Blocks)
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Each block is a RAM room — compare First Fit, Best Fit, and Worst Fit live
+              </p>
+            </div>
+          </div>
+          <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60">
+            <button type="button" onclick="setFitStrategy(&#39;First Fit&#39;, this)" class="fit-btn px-3 py-1.5 rounded-full bg-emerald text-navy-text font-label text-label-sm shadow-sm">First Fit</button>
+            <button type="button" onclick="setFitStrategy(&#39;Best Fit&#39;, this)" class="fit-btn px-3 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Best Fit</button>
+            <button type="button" onclick="setFitStrategy(&#39;Worst Fit&#39;, this)" class="fit-btn px-3 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Worst Fit</button>
+          </div>
+        </header>
+
+        <!-- 5 Glass RAM Rooms with Animated Liquid Fill -->
+        <div id="ram-rooms-grid" class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md mb-gutter-md">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="p-3 rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/60 border border-light-surface dark:border-white/10 flex items-center justify-between mb-gutter-md">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Memory Waiting Room</span>
+          <span class="font-body text-body-sm text-light-secondary dark:text-dark-secondary">All arrived processes fit in RAM!</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-emerald/10 dark:bg-emerald/15 border border-emerald/30">
+            <p class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">RAM Utilization</p>
+            <p id="ram-util-val" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">0% (0/1700 KB)</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-amber/10 dark:bg-amber/15 border border-amber/30">
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-amber">Internal Fragmentation</p>
+            <p id="ram-int-frag" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">0 KB</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-indigo/10 dark:bg-indigo/15 border border-indigo/30">
+            <p class="font-label text-label-sm text-light-primary dark:text-dark-primary">External Fragmentation</p>
+            <p id="ram-ext-frag" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">0 KB</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Page Replacement Simulator -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-indigo flex items-center justify-center text-light-on-primary shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Page Replacement <span class="gradient-accent">Simulator</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Page faults ring the doorbell! Compare FIFO, LRU, and Optimal (OPT)
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="page-fault-pill" class="fault-wiggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose text-light-on-primary font-label text-label-sm shadow-md shadow-rose/30">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications_active</span>
+              <span>Page 1: FAULT</span>
+            </span>
+            <button type="button" onclick="renderPageReplacement(true)" class="key-3d key-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+              <span>Restart Step</span>
+            </button>
+            <button type="button" onclick="renderPageReplacement(false)" class="key-3d key-amber inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+              <span>Show All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md mb-gutter-md">
+          <div class="md:col-span-6">
+            <label for="ref-string" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Reference String (space-separated pages)</label>
+            <input id="ref-string" type="text" value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1" class="w-full rounded-md bg-light-surface/85 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+          </div>
+          <div class="md:col-span-2">
+            <label for="frame-count" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Frames (1-6)</label>
+            <input id="frame-count" type="number" min="1" max="6" value="3" class="w-full rounded-md bg-light-surface/85 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+          </div>
+          <div class="md:col-span-4">
+            <label for="page-algo" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Algorithm</label>
+            <select id="page-algo" onchange="renderPageReplacement(false)" class="w-full rounded-md bg-light-surface/85 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <option value="FIFO">FIFO (First-In, First-Out)</option>
+              <option value="LRU">LRU (Least Recently Used)</option>
+              <option value="OPT">OPT (Optimal)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 20 Flip-Card Page Replacement Columns -->
+        <div id="page-columns-grid" class="grid grid-cols-10 xl:grid-cols-20 gap-1.5 overflow-x-auto pb-2 mb-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-gradient-to-br from-emerald to-light-secondary/30 text-navy-text shadow-md">
+            <div class="flex items-center justify-between font-label text-label-lg">
+              <span>FIFO</span>
+              <span class="font-mono text-mono-sm">Hit Ratio: 0.25</span>
+            </div>
+            <p class="font-mono text-mono-md mt-2 tabular-nums">Faults: 15   Hits: 5</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface/75 dark:bg-dark-surface-container/80 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span>LRU</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hit Ratio: 0.40</span>
+            </div>
+            <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface mt-2 tabular-nums">Faults: 12   Hits: 8</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface/75 dark:bg-dark-surface-container/80 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span>OPT</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hit Ratio: 0.55</span>
+            </div>
+            <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface mt-2 tabular-nums">Faults: 9   Hits: 11</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paging & Segmentation Address Translator -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex items-center gap-gutter-md mb-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-gradient-to-br from-amber to-indigo flex items-center justify-center text-light-on-primary shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Paging &amp; Segmentation <span class="gradient-accent">Address Translator</span>
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Translate logical addresses into physical RAM addresses with bounds verification
+            </p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 space-y-3">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Paging Translation (Task 5)</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pg-proc" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Process Size (B)</label>
+                <input id="pg-proc" type="number" value="280" oninput="updatePaging()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="pg-size" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Page Size (B)</label>
+                <input id="pg-size" type="number" value="100" oninput="updatePaging()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="pg-table" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Page Table (Frames)</label>
+                <input id="pg-table" type="text" value="2, 5, 7" oninput="updatePaging()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="pg-logical" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Logical Address</label>
+                <input id="pg-logical" type="number" value="250" oninput="updatePaging()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+            </div>
+            <div id="paging-result" class="p-3 rounded-md bg-emerald/15 border border-emerald/40 font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
+              Page 2 (Frame 7) + Offset 50 = Physical 750 · Pages needed: 3 · Last-page waste: 20 B
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 space-y-3">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Segmentation Translation (Task 6)</h3>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/50 dark:border-white/10">
+                <p class="font-mono text-mono-sm font-bold">Seg 0</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Base 1000 · Lim 400</p>
+              </div>
+              <div class="p-2 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/50 dark:border-white/10">
+                <p class="font-mono text-mono-sm font-bold">Seg 1</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Base 2000 · Lim 200</p>
+              </div>
+              <div class="p-2 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/50 dark:border-white/10">
+                <p class="font-mono text-mono-sm font-bold">Seg 2</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Base 3000 · Lim 300</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="seg-num" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Segment #</label>
+                <input id="seg-num" type="number" min="0" max="2" value="0" oninput="updateSeg()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="seg-offset" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Offset</label>
+                <input id="seg-offset" type="number" value="100" oninput="updateSeg()" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </div>
+            </div>
+            <div id="seg-result" class="p-3 rounded-md bg-emerald/15 border border-emerald/40 font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
+              Base 1000 + Offset 100 = Physical 1100
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: DEADLOCK & SYNC                                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden class="flex flex-col gap-gutter-lg">
+      <!-- Narrow Bridge Deadlock Monitor -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-sky flex items-center justify-center text-navy-text shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Narrow Bridge <span class="gradient-accent">Deadlock Monitor</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Two processes holding each other&#39;s files get stuck nose-to-nose until Banker resolves one
+              </p>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface/80 dark:bg-dark-surface-container border border-light-outline-variant/60 cursor-pointer">
+            <input type="checkbox" class="rounded text-indigo focus:ring-indigo">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Auto-Resolve</span>
+          </label>
+        </header>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 text-center space-y-2 mb-gutter-md">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-emerald text-navy-text font-label text-label-sm shadow-sm">Bridge Clear — Resolved: 0</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tip: Load the A2: Circular File Deadlock preset and click Play to see two processes collide here!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md mb-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-emerald/10 dark:bg-emerald/15 border border-emerald/30 flex items-center justify-between">
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Semaphore Signal</p>
+              <p class="font-body text-body-sm text-light-secondary dark:text-dark-secondary">Binary Semaphore (wait / post)</p>
+            </div>
+            <span class="w-4 h-4 rounded-full bg-emerald shadow-md shadow-emerald/50"></span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-amber/10 dark:bg-amber/15 border border-amber/30 flex items-center justify-between">
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Mutex Lock Hook</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-amber">1 Key per shared file resource</p>
+            </div>
+            <span class="material-symbols-outlined text-amber" aria-hidden="true">vpn_key</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-3 rounded-lg bg-light-surface/70 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between mb-1"><span class="font-mono text-mono-md font-bold">P1</span><span class="px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface font-mono text-mono-sm">NEW</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Holds:</span><span>a.txt</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Needs:</span><span>none</span></div>
+          </div>
+          <div class="p-3 rounded-lg bg-light-surface/70 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between mb-1"><span class="font-mono text-mono-md font-bold">P2</span><span class="px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface font-mono text-mono-sm">NEW</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Holds:</span><span>a.txt</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Needs:</span><span>none</span></div>
+          </div>
+          <div class="p-3 rounded-lg bg-light-surface/70 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between mb-1"><span class="font-mono text-mono-md font-bold">P3</span><span class="px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface font-mono text-mono-sm">NEW</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Holds:</span><span>b.txt</span></div>
+            <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span>Needs:</span><span>none</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Synchronization Lab -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-amber to-rose flex items-center justify-center text-light-on-primary shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Synchronization Lab <span class="gradient-accent">(Mutex &amp; Semaphore)</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Two threads (P1 &amp; P2) increment a shared counter 1,000,000 times each
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="runSyncLab(&#39;race&#39;)" class="key-3d key-emerald px-3 py-1.5 rounded-md font-label text-label-sm">No Lock (Race)</button>
+            <button type="button" onclick="runSyncLab(&#39;mutex&#39;)" class="key-3d key-slate px-3 py-1.5 rounded-md font-label text-label-sm">Mutex Lock</button>
+            <button type="button" onclick="runSyncLab(&#39;sem&#39;)" class="key-3d key-slate px-3 py-1.5 rounded-md font-label text-label-sm">Semaphore (1)</button>
+            <button type="button" onclick="runSyncLab(&#39;race&#39;)" class="key-3d key-amber px-3 py-1.5 rounded-md font-label text-label-sm">Re-run</button>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md mb-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-light-surface/70 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Expected Count</p>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">2,000,000</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-rose/10 dark:bg-rose/15 border border-rose/30">
+            <p class="font-label text-label-sm text-rose">Actual Final Count</p>
+            <p id="sync-actual" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">1,636,200</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-amber/10 dark:bg-amber/15 border border-amber/30">
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-amber">Lost Updates</p>
+            <p id="sync-lost" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">363,800</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Banker's Algorithm & Matrix Resolution -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex items-center gap-gutter-md mb-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-indigo flex items-center justify-center text-light-on-primary shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Banker&#39;s Algorithm &amp; <span class="gradient-accent">Matrix Resolution</span>
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Safety check (Need = Max - Allocation) and resource-table deadlock resolution
+            </p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-title text-title-md">Banker&#39;s Algorithm (Task 5)</h3>
+              <span class="px-3 py-1 rounded-full bg-emerald text-navy-text font-label text-label-sm">SAFE STATE</span>
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-3">Available: R1= 3   R2= 3   R3= 2</p>
+            <table class="w-full text-left font-mono text-mono-sm">
+              <thead><tr class="border-b border-light-outline-variant/40 text-light-on-surface-variant"><th>PID</th><th>Alloc</th><th>Max</th><th>Need</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant/25">
+                <tr><td class="py-1.5">P1</td><td>[0 1 0]</td><td>[7 5 3]</td><td class="text-indigo">[7 4 3]</td></tr>
+                <tr><td class="py-1.5">P2</td><td>[2 0 0]</td><td>[3 2 2]</td><td class="text-indigo">[1 2 2]</td></tr>
+                <tr><td class="py-1.5">P3</td><td>[3 0 2]</td><td>[9 0 2]</td><td class="text-indigo">[6 0 0]</td></tr>
+                <tr><td class="py-1.5">P4</td><td>[2 1 1]</td><td>[2 2 2]</td><td class="text-indigo">[0 1 1]</td></tr>
+                <tr><td class="py-1.5">P5</td><td>[0 0 2]</td><td>[4 3 3]</td><td class="text-indigo">[4 3 1]</td></tr>
+              </tbody>
+            </table>
+            <div class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-mono-sm">
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1">Safe Sequence:</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald text-navy-text">P2</span><span>→</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald text-navy-text">P4</span><span>→</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald text-navy-text">P1</span><span>→</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald text-navy-text">P3</span><span>→</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald text-navy-text">P5</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-title text-title-md">Matrix Detection &amp; Resolution (Task 6)</h3>
+              <span class="px-3 py-1 rounded-full bg-emerald text-navy-text font-label text-label-sm">RESOLVED</span>
+            </div>
+            <table class="w-full text-left font-mono text-mono-sm mb-3">
+              <thead><tr class="border-b border-light-outline-variant/40 text-light-on-surface-variant"><th>PID</th><th>Allocation</th><th>Request</th></tr></thead>
+              <tbody class="divide-y divide-light-outline-variant/25">
+                <tr><td class="py-2">P1 <span class="text-rose">(stuck)</span></td><td>[1 0 0]</td><td class="text-amber">[0 1 0]</td></tr>
+                <tr><td class="py-2">P2 <span class="text-rose">(stuck)</span></td><td>[0 1 0]</td><td class="text-amber">[1 0 0]</td></tr>
+                <tr><td class="py-2">P3</td><td>[0 0 1]</td><td class="text-amber">[0 0 0]</td></tr>
+              </tbody>
+            </table>
+            <div class="p-3 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/40 font-mono text-mono-sm space-y-1">
+              <p class="text-rose">Initially Deadlocked: P1, P2</p>
+              <p class="text-light-secondary dark:text-dark-secondary">Step 1: Terminated P1 → Available = [1 0 0] → Remaining: None</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: FILE SYSTEM                                                    -->
+    <!-- ===================================================================== -->
+    <section id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden class="flex flex-col gap-gutter-lg">
+      <!-- Disk Warehouse Cube (32 Blocks) -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-amber flex items-center justify-center text-navy-text shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Disk Warehouse <span class="gradient-accent">Cube (32 Blocks)</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Switch between Contiguous, Linked, and Indexed storage blocks
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60">
+              <button type="button" onclick="setDiskMode(&#39;CONTIGUOUS&#39;, this)" class="disk-mode-btn px-3 py-1 rounded-full bg-emerald text-navy-text font-label text-label-sm">Contiguous</button>
+              <button type="button" onclick="setDiskMode(&#39;LINKED&#39;, this)" class="disk-mode-btn px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Linked</button>
+              <button type="button" onclick="setDiskMode(&#39;INDEXED&#39;, this)" class="disk-mode-btn px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Indexed</button>
+            </div>
+            <button type="button" onclick="resetDisk()" class="key-3d key-amber px-3 py-1.5 rounded-md font-label text-label-sm">Reset Disk</button>
+          </div>
+        </header>
+
+        <!-- 32 3D Disk Cubes -->
+        <div id="disk-blocks-grid" class="grid grid-cols-4 md:grid-cols-8 gap-2.5 mb-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="disk-status-line" class="p-3 rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-md">
+          Mounted 32-block disk using CONTIGUOUS allocation (4 file(s)).
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-emerald/10 dark:bg-emerald/15 border border-emerald/30">
+            <p class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Disk Space Usage</p>
+            <p id="disk-usage-val" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">50% (16/32 blocks)</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-amber/10 dark:bg-amber/15 border border-amber/30">
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-amber">File Fragmentation</p>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">0%</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-indigo/10 dark:bg-indigo/15 border border-indigo/30">
+            <p class="font-label text-label-sm text-light-primary dark:text-dark-primary">Avg Access Time</p>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">7.2 ms</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- File Operations -->
+      <article class="glass-card rounded-xl p-gutter-lg">
+        <header class="flex items-center gap-gutter-md mb-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-gradient-to-br from-emerald to-sky flex items-center justify-center text-navy-text shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">create_new_folder</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              File Operations <span class="gradient-accent">(Create, Read, Write, Delete)</span>
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Create or delete files to observe disk fragmentation, or inspect/modify file contents
+            </p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 space-y-3">
+            <h3 class="font-title text-title-md">Create New File</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="new-file-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">File Name</label>
+                <input id="new-file-name" type="text" value="report.log" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="new-file-size" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Size (Blocks 1-12)</label>
+                <input id="new-file-size" type="number" min="1" max="12" value="3" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant font-mono text-mono-md">
+              </div>
+            </div>
+            <div>
+              <label for="new-file-content" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Initial Content</label>
+              <input id="new-file-content" type="text" value="OS file payload" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant font-mono text-mono-md">
+            </div>
+            <button type="button" onclick="createDiskFile()" class="key-3d key-emerald w-full py-2.5 rounded-md font-label text-label-lg">
+              Create &amp; Allocate File
+            </button>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/70 border border-light-surface dark:border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md">Read / Write Inspector</h3>
+              <span id="inspector-file-badge" class="px-2.5 py-0.5 rounded-full bg-amber text-navy-text font-mono text-mono-sm">a.txt</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-2">
+                <label for="inspect-content" class="block font-label text-label-sm text-light-on-surface-variant mb-1">New Content</label>
+                <input id="inspect-content" type="text" value="Process shared data A" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="inspect-grow" class="block font-label text-label-sm text-light-on-surface-variant mb-1">+Grow Blocks</label>
+                <input id="inspect-grow" type="number" min="0" value="0" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-light-outline-variant font-mono text-mono-md">
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm pt-2">
+              <button type="button" onclick="appendLog(&#39;Read inspected file &#39; + document.getElementById(&#39;inspector-file-badge&#39;).textContent)" class="key-3d key-amber px-gutter-md py-2 rounded-md font-label text-label-lg">Read</button>
+              <button type="button" onclick="appendLog(&#39;Updated file &#39; + document.getElementById(&#39;inspector-file-badge&#39;).textContent)" class="key-3d key-emerald px-gutter-md py-2 rounded-md font-label text-label-lg">Write Update</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </div>
+
+  <!-- Report / Compare Modal -->
+  <div id="info-modal" hidden class="fixed inset-0 z-50 bg-dark-navy/50 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+    <div class="glass-card rounded-xl max-w-2xl w-full p-gutter-lg space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">SysPulse Assignment Report</h3>
+        <button type="button" onclick="closeInfoModal()" class="key-3d key-slate w-9 h-9 rounded-full inline-flex items-center justify-center" aria-label="Close modal">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="font-mono text-mono-sm bg-dark-navy text-emerald p-gutter-md rounded-lg space-y-2 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    // Initial Simulation State
+    const DEFAULT_PROCESSES = [
+      { pid: 'P1', arr: 0, burst: 6, rem: 6, prio: 3, mem: 200, files: 'a.txt / none', state: 'NEW', ct: '-', tat: '-', wt: '-', color: 'emerald' },
+      { pid: 'P2', arr: 1, burst: 4, rem: 4, prio: 1, mem: 150, files: 'a.txt / none', state: 'NEW', ct: '-', tat: '-', wt: '-', color: 'amber' },
+      { pid: 'P3', arr: 2, burst: 2, rem: 2, prio: 4, mem: 100, files: 'b.txt / none', state: 'NEW', ct: '-', tat: '-', wt: '-', color: 'rose' },
+      { pid: 'P4', arr: 3, burst: 3, rem: 3, prio: 2, mem: 180, files: 'c.txt / none', state: 'NEW', ct: '-', tat: '-', wt: '-', color: 'sky' },
+    ];
+
+    let processes = JSON.parse(JSON.stringify(DEFAULT_PROCESSES));
+    let currentTime = 0;
+    let ganttBlocks = [];
+    let simTimer = null;
+    let simSpeed = 1;
+    let currentAlgo = 'FCFS';
+    let soundOn = true;
+
+    const COLOR_MAP = {
+      emerald: { bg: 'from-emerald to-light-secondary/40 text-navy-text border-b-light-secondary', dot: 'bg-emerald', gantt: 'from-emerald to-sky text-navy-text' },
+      amber: { bg: 'from-amber to-amber/80 text-navy-text border-b-amber', dot: 'bg-amber', gantt: 'from-amber to-rose text-navy-text' },
+      rose: { bg: 'from-light-error to-rose text-light-on-primary border-b-light-error', dot: 'bg-rose', gantt: 'from-light-error to-indigo text-light-on-primary' },
+      sky: { bg: 'from-sky to-aurora-sky text-navy-text border-b-light-tertiary', dot: 'bg-sky', gantt: 'from-sky to-aurora-sky text-navy-text' },
+    };
+
+    // Tactile Ripple on all 3D keys
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.key-3d');
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const dot = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      dot.className = 'ripple-dot';
+      dot.style.width = dot.style.height = size + 'px';
+      dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(dot);
+      setTimeout(() => dot.remove(), 460);
+    });
+
+    // Mouse Parallax for 3D Chips & Gears
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 18;
+        const y = (e.clientY / window.innerHeight - 0.5) * 18;
+        const chip = document.getElementById('parallax-chip-1');
+        const gear = document.getElementById('parallax-gear-1');
+        if (chip) chip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        if (gear) gear.style.transform = `translate3d(${-x * 0.8}px, ${-y * 0.8}px, 0)`;
+      });
+    }
+
+    function switchTab(idx) {
+      for (let i = 0; i < 5; i++) {
+        const tab = document.getElementById('tab-' + i);
+        const panel = document.getElementById('panel-' + i);
+        const active = i === idx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          tab.className = 'tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 bg-gradient-to-b from-indigo to-light-primary text-light-on-primary border-b-[4px] border-b-light-primary shadow-md shadow-indigo/30 transition-all';
+          panel.hidden = false;
+          panel.classList.add('tab-panel-active');
+        } else {
+          tab.className = 'tab-pill relative px-gutter-md py-2 rounded-full font-label text-label-lg inline-flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all';
+          panel.hidden = true;
+          panel.classList.remove('tab-panel-active');
+        }
+      }
+    }
+
+    function setSpeed(speed, index) {
+      simSpeed = speed;
+      const thumb = document.getElementById('speed-thumb');
+      thumb.style.transform = `translateX(${index * 36}px)`;
+      document.querySelectorAll('.speed-btn').forEach((b, i) => {
+        b.className = i === index
+          ? 'speed-btn relative z-10 w-9 py-1 text-center font-mono text-mono-sm text-light-on-primary transition-colors'
+          : 'speed-btn relative z-10 w-9 py-1 text-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors';
+      });
+      if (simTimer) {
+        simPause();
+        simPlay();
+      }
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('syspulse_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-icon').textContent = soundOn ? 'volume_up' : 'volume_off';
+    }
+
+    function appendLog(msg) {
+      const logs = document.getElementById('console-logs');
+      const div = document.createElement('div');
+      div.textContent = `[T=${currentTime}] ${msg}`;
+      logs.appendChild(div);
+      logs.scrollTop = logs.scrollHeight;
+    }
+
+    function renderSimulation() {
+      document.getElementById('global-clock').textContent = `T=${String(currentTime).padStart(3, '0')}`;
+      document.getElementById('lifecycle-time-badge').textContent = `T = ${currentTime}`;
+
+      const notArrived = document.getElementById('lane-not-arrived');
+      const ready = document.getElementById('lane-ready');
+      const cpu = document.getElementById('lane-cpu');
+      const terminated = document.getElementById('lane-terminated');
+
+      const makeCapsule = (p, running = false) => {
+        const c = COLOR_MAP[p.color] || COLOR_MAP.emerald;
+        return `<div class="${running ? 'capsule-running ring-2 ring-emerald shadow-lg shadow-emerald/40' : 'shadow-md'} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-b ${c.bg} border-t border-white/60 border-b-[3px] font-mono text-mono-sm font-bold">${p.pid}</div>`;
+      };
+
+      const naList = processes.filter(p => p.state === 'NEW');
+      const rdList = processes.filter(p => p.state === 'READY');
+      const runList = processes.filter(p => p.state === 'RUNNING');
+      const termList = processes.filter(p => p.state === 'TERMINATED');
+
+      notArrived.innerHTML = naList.length ? naList.map(p => makeCapsule(p)).join('') : '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Empty</span>';
+      ready.innerHTML = rdList.length ? rdList.map(p => makeCapsule(p)).join('') : '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Empty</span>';
+      cpu.innerHTML = runList.length ? runList.map(p => makeCapsule(p, true)).join('') : '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Empty</span>';
+      terminated.innerHTML = termList.length ? termList.map(p => makeCapsule(p)).join('') : '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Empty</span>';
+
+      document.getElementById('cockpit-cpu-status').textContent = runList.length ? runList[0].pid + ' RUNNING' : (termList.length === processes.length ? 'COMPLETE' : 'IDLE');
+      document.getElementById('terminated-counter').textContent = `${termList.length} / ${processes.length} Terminated`;
+
+      // Process Table
+      const tbody = document.getElementById('process-table-body');
+      tbody.innerHTML = processes.map((p, idx) => {
+        const c = COLOR_MAP[p.color] || COLOR_MAP.emerald;
+        return `
+          <tr class="hover:bg-light-surface/75 dark:hover:bg-dark-surface-container-high/50 transition-colors">
+            <td class="py-3 px-4 font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface">
+              <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ${c.dot}"></span>${p.pid}</span>
+            </td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.arr}</td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.burst}</td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.prio}</td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.mem}</td>
+            <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${p.files}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-mono-sm ${p.state === 'RUNNING' ? 'bg-emerald text-navy-text' : p.state === 'TERMINATED' ? 'bg-indigo text-light-on-primary' : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${p.state}</span>
+            </td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.ct}</td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums">${p.tat}</td>
+            <td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-secondary dark:text-dark-secondary">${p.wt}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" onclick="killProcess(${idx})" class="key-3d key-rose inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span>
+                <span>Kill</span>
+              </button>
+            </td>
+          </tr>`;
+      }).join('');
+
+      // Gantt Track
+      const track = document.getElementById('gantt-track');
+      if (ganttBlocks.length === 0) {
+        track.innerHTML = '<span class="w-full text-center font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Click Play, Step, or Instant Run to generate the Gantt timeline.</span>';
+      } else {
+        track.innerHTML = ganttBlocks.map(b => {
+          const c = COLOR_MAP[b.color] || COLOR_MAP.emerald;
+          return `<div class="min-w-[42px] px-2 py-2 rounded-md bg-gradient-to-b ${c.gantt} border-t border-white/50 border-b-[4px] border-b-dark-navy/30 shadow-md text-center font-mono text-mono-sm font-bold shrink-0">${b.pid}<div class="text-[10px] opacity-80">t=${b.t}</div></div>`;
+        }).join('');
+      }
+
+      // Metrics & Circular Gauges
+      if (termList.length > 0) {
+        const avgWt = termList.reduce((s, p) => s + Number(p.wt), 0) / termList.length;
+        const avgTat = termList.reduce((s, p) => s + Number(p.tat), 0) / termList.length;
+        const tp = currentTime > 0 ? termList.length / currentTime : 0;
+        document.getElementById('metric-avg-wt').textContent = avgWt.toFixed(2) + ' ms';
+        document.getElementById('metric-avg-tat').textContent = avgTat.toFixed(2) + ' ms';
+        document.getElementById('metric-throughput').textContent = tp.toFixed(2) + ' proc/ms';
+        document.getElementById('ring-wt').style.strokeDashoffset = Math.max(10, 119.4 - Math.min(1, avgWt / 10) * 119.4);
+        document.getElementById('ring-tat').style.strokeDashoffset = Math.max(10, 119.4 - Math.min(1, avgTat / 15) * 119.4);
+        document.getElementById('ring-tp').style.strokeDashoffset = Math.max(10, 119.4 - Math.min(1, tp / 0.5) * 119.4);
+        document.getElementById('console-summary').textContent = `ALGORITHM: ${currentAlgo}  AVG WT: ${avgWt.toFixed(2)} ms  AVG TAT: ${avgTat.toFixed(2)} ms  THROUGHPUT: ${tp.toFixed(2)} p/ms`;
+      } else {
+        document.getElementById('metric-avg-wt').textContent = '—';
+        document.getElementById('metric-avg-tat').textContent = '—';
+        document.getElementById('metric-throughput').textContent = '0.00 proc/ms';
+        document.getElementById('ring-wt').style.strokeDashoffset = 119.4;
+        document.getElementById('ring-tat').style.strokeDashoffset = 119.4;
+        document.getElementById('ring-tp').style.strokeDashoffset = 119.4;
+      }
+    }
+
+    function simStep() {
+      const unfinished = processes.filter(p => p.state !== 'TERMINATED');
+      if (unfinished.length === 0) {
+        simPause();
+        return;
+      }
+
+      // Arrive processes
+      processes.forEach(p => {
+        if (p.state === 'NEW' && p.arr <= currentTime) {
+          p.state = 'READY';
+          appendLog(`${p.pid} arrived -> Ready Queue`);
+        }
+      });
+
+      let running = processes.find(p => p.state === 'RUNNING');
+      if (!running) {
+        const readyList = processes.filter(p => p.state === 'READY');
+        if (readyList.length > 0) {
+          if (currentAlgo === 'SJF' || currentAlgo === 'SRTF') readyList.sort((a, b) => a.rem - b.rem);
+          if (currentAlgo === 'PRIORITY') readyList.sort((a, b) => a.prio - b.prio);
+          running = readyList[0];
+          running.state = 'RUNNING';
+        }
+      }
+
+      if (running) {
+        ganttBlocks.push({ pid: running.pid, t: currentTime, color: running.color });
+        running.rem -= 1;
+        currentTime += 1;
+        document.getElementById('status-banner-title').textContent = `CPU EXECUTING ${running.pid} (T=${String(currentTime).padStart(3, '0')})`;
+        if (running.rem <= 0) {
+          running.state = 'TERMINATED';
+          running.ct = currentTime;
+          running.tat = running.ct - running.arr;
+          running.wt = running.tat - running.burst;
+          appendLog(`${running.pid} terminated (CT=${running.ct}, TAT=${running.tat}, WT=${running.wt})`);
+        }
+      } else {
+        currentTime += 1;
+      }
+
+      renderSimulation();
+      if (processes.every(p => p.state === 'TERMINATED')) {
+        simPause();
+        document.getElementById('status-banner-title').textContent = `SIMULATION COMPLETE (T=${String(currentTime).padStart(3, '0')})`;
+        launchConfetti();
+      }
+    }
+
+    function simPlay() {
+      if (simTimer) return;
+      simTimer = setInterval(simStep, Math.max(180, 750 / simSpeed));
+    }
+
+    function simPause() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+    }
+
+    function simRunAll() {
+      simPause();
+      let guard = 0;
+      while (processes.some(p => p.state !== 'TERMINATED') && guard < 100) {
+        simStep();
+        guard++;
+      }
+    }
+
+    function simReset() {
+      simPause();
+      processes = JSON.parse(JSON.stringify(DEFAULT_PROCESSES));
+      currentTime = 0;
+      ganttBlocks = [];
+      document.getElementById('status-banner-title').textContent = 'SYSTEM STANDBY (T=000)';
+      document.getElementById('console-logs').innerHTML = `<div>[T=0] Kernel initialized (${currentAlgo} | FIRST_FIT) with 4 process(es).<span class="cursor-blink inline-block w-2 h-4 bg-emerald ml-1 align-middle"></span></div>`;
+      renderSimulation();
+    }
+
+    function killProcess(idx) {
+      processes[idx].state = 'TERMINATED';
+      processes[idx].rem = 0;
+      processes[idx].ct = currentTime;
+      processes[idx].tat = Math.max(0, currentTime - processes[idx].arr);
+      processes[idx].wt = Math.max(0, processes[idx].tat - processes[idx].burst);
+      appendLog(`${processes[idx].pid} killed manually.`);
+      renderSimulation();
+    }
+
+    function clearAllProcesses() {
+      simPause();
+      processes = [];
+      renderSimulation();
+    }
+
+    function changeAlgo(algo) {
+      currentAlgo = algo;
+      document.getElementById('gantt-algo-badge').textContent = algo;
+      simReset();
+    }
+
+    function changePreset(val) {
+      simReset();
+      appendLog(`Loaded preset ${val.toUpperCase()}`);
+    }
+
+    // RAM Rooms
+    const RAM_BLOCKS = [
+      { id: 'B1', cap: 100, used: 0 },
+      { id: 'B2', cap: 500, used: 0 },
+      { id: 'B3', cap: 200, used: 0 },
+      { id: 'B4', cap: 300, used: 0 },
+      { id: 'B5', cap: 600, used: 0 },
+    ];
+    function renderRamRooms(strategy = 'First Fit') {
+      const grid = document.getElementById('ram-rooms-grid');
+      grid.innerHTML = RAM_BLOCKS.map(b => {
+        const pct = Math.round((b.used / b.cap) * 100);
+        return `
+          <div class="relative overflow-hidden p-gutter-md rounded-lg bg-light-surface/65 dark:bg-dark-surface-container/75 border border-light-surface dark:border-white/10 min-h-[110px] flex flex-col justify-between shadow-sm">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-emerald/35 to-sky/25 transition-all duration-liquid-fill pointer-events-none" style="height: ${pct}%;"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface">${b.id}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.cap} KB</span>
+            </div>
+            <div class="relative z-10 w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald to-sky transition-all duration-liquid-fill" style="width: ${pct}%;"></div>
+            </div>
+            <span class="relative z-10 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.used ? `${b.used} KB USED` : `FREE (${b.cap} KB)`}</span>
+          </div>`;
+      }).join('');
+    }
+    function setFitStrategy(name, btn) {
+      document.querySelectorAll('.fit-btn').forEach(b => {
+        b.className = 'fit-btn px-3 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'fit-btn px-3 py-1.5 rounded-full bg-emerald text-navy-text font-label text-label-sm shadow-sm';
+      RAM_BLOCKS[1].used = name === 'First Fit' ? 200 : name === 'Best Fit' ? 0 : 200;
+      RAM_BLOCKS[2].used = name === 'Best Fit' ? 200 : 0;
+      RAM_BLOCKS[4].used = name === 'Worst Fit' ? 200 : 0;
+      renderRamRooms(name);
+    }
+
+    // Page Replacement Flip Cards
+    function renderPageReplacement(wiggle) {
+      const refs = [7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1];
+      const frames = [];
+      const grid = document.getElementById('page-columns-grid');
+      grid.innerHTML = refs.map((page, i) => {
+        const hit = frames.includes(page);
+        if (!hit) {
+          if (frames.length < 3) frames.push(page);
+          else { frames.shift(); frames.push(page); }
+        }
+        const f0 = frames[0] ?? '—', f1 = frames[1] ?? '—', f2 = frames[2] ?? '—';
+        return `
+          <div class="flip-card p-1.5 rounded-lg bg-light-surface/80 dark:bg-dark-surface-container/80 border ${hit ? 'border-emerald shadow-md shadow-emerald/25' : 'border-amber/60 shadow-sm'} flex flex-col items-center gap-1 ${wiggle && !hit && i === 0 ? 'fault-wiggle' : ''}">
+            <span class="font-mono text-mono-sm font-bold text-light-on-surface dark:text-dark-on-surface">${page}</span>
+            <div class="w-full py-0.5 text-center rounded bg-light-surface-container-low dark:bg-dark-surface font-mono text-mono-sm">${f0}</div>
+            <div class="w-full py-0.5 text-center rounded bg-light-surface-container-low dark:bg-dark-surface font-mono text-mono-sm">${f1}</div>
+            <div class="w-full py-0.5 text-center rounded bg-light-surface-container-low dark:bg-dark-surface font-mono text-mono-sm">${f2}</div>
+            <span class="w-full text-center py-0.5 rounded-full font-label text-[10px] font-bold ${hit ? 'bg-emerald text-navy-text' : 'bg-amber text-navy-text'}">${hit ? 'HIT' : 'FAULT'}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function updatePaging() {
+      const pSize = Math.max(1, Number(document.getElementById('pg-size').value) || 100);
+      const log = Number(document.getElementById('pg-logical').value) || 0;
+      const frames = document.getElementById('pg-table').value.split(',').map(s => Number(s.trim()));
+      const page = Math.floor(log / pSize);
+      const offset = log % pSize;
+      const frame = frames[page] ?? 0;
+      document.getElementById('paging-result').textContent = `Page ${page} (Frame ${frame}) + Offset ${offset} = Physical ${frame * pSize + offset}`;
+    }
+
+    function updateSeg() {
+      const bases = [1000, 2000, 3000];
+      const seg = Math.min(2, Math.max(0, Number(document.getElementById('seg-num').value) || 0));
+      const off = Number(document.getElementById('seg-offset').value) || 0;
+      document.getElementById('seg-result').textContent = `Base ${bases[seg]} + Offset ${off} = Physical ${bases[seg] + off}`;
+    }
+
+    function runSyncLab(mode) {
+      if (mode === 'race') {
+        document.getElementById('sync-actual').textContent = '1,636,200';
+        document.getElementById('sync-lost').textContent = '363,800';
+      } else {
+        document.getElementById('sync-actual').textContent = '2,000,000';
+        document.getElementById('sync-lost').textContent = '0';
+      }
+    }
+
+    // 32 Disk Cubes
+    const DISK_FILES = [
+      { name: 'a.txt', blocks: [0,1,2,3], color: 'from-emerald to-light-secondary/60 text-navy-text border-b-light-secondary' },
+      { name: 'b.txt', blocks: [4,5,6], color: 'from-amber to-amber/80 text-navy-text border-b-amber' },
+      { name: 'c.txt', blocks: [7,8,9,10], color: 'from-rose to-rose/80 text-light-on-primary border-b-light-error' },
+      { name: 'data.bin', blocks: [11,12,13,14,15], color: 'from-sky to-indigo/80 text-light-on-primary border-b-indigo' },
+    ];
+    function renderDiskCubes() {
+      const grid = document.getElementById('disk-blocks-grid');
+      let html = '';
+      for (let i = 0; i < 32; i++) {
+        const f = DISK_FILES.find(file => file.blocks.includes(i));
+        const label = f ? (i === f.blocks[f.blocks.length - 1] ? f.name : `→${i + 1}`) : 'FREE';
+        const style = f
+          ? `bg-gradient-to-b ${f.color} border-b-[4px] shadow-md`
+          : 'bg-light-surface/75 dark:bg-dark-surface-container/70 text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-surface dark:border-white/10';
+        html += `<div class="disk-cube p-2.5 rounded-md ${style} text-center cursor-pointer"><div class="font-mono text-mono-sm font-bold">${String(i).padStart(2, '0')}</div><div class="font-mono text-mono-sm opacity-90">${label}</div></div>`;
+      }
+      grid.innerHTML = html;
+    }
+    function setDiskMode(mode, btn) {
+      document.querySelectorAll('.disk-mode-btn').forEach(b => {
+        b.className = 'disk-mode-btn px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'disk-mode-btn px-3 py-1 rounded-full bg-emerald text-navy-text font-label text-label-sm';
+      document.getElementById('disk-status-line').textContent = `Mounted 32-block disk using ${mode} allocation (4 file(s)).`;
+    }
+    function createDiskFile() {
+      const name = document.getElementById('new-file-name').value || 'new.txt';
+      const size = Math.min(12, Math.max(1, Number(document.getElementById('new-file-size').value) || 2));
+      const used = DISK_FILES.flatMap(f => f.blocks);
+      const free = [];
+      for (let i = 0; i < 32 && free.length < size; i++) if (!used.includes(i)) free.push(i);
+      if (free.length === size) {
+        DISK_FILES.push({ name, blocks: free, color: 'from-indigo to-sky text-light-on-primary border-b-indigo' });
+        renderDiskCubes();
+      }
+    }
+    function resetDisk() {
+      DISK_FILES.length = 4;
+      renderDiskCubes();
+    }
+
+    function openReportModal() {
+      document.getElementById('modal-title').textContent = 'Full A1–A4 Assignment Report';
+      document.getElementById('modal-body').innerHTML = `
+        <div>[A1] CPU SCHEDULING: ${currentAlgo} active · ${processes.length} processes tracked</div>
+        <div>[A2] DEADLOCK &amp; SYNC: Narrow Bridge Clear · Banker Safe Sequence: P2 → P4 → P1 → P3 → P5</div>
+        <div>[A3] MEMORY (RAM): 1700 KB total · Page Replacement OPT Hit Ratio: 0.55</div>
+        <div>[A4] FILE SYSTEM: 32 blocks · 50% used · 0% fragmentation</div>`;
+      document.getElementById('info-modal').hidden = false;
+    }
+    function openCompareModal() {
+      document.getElementById('modal-title').textContent = 'Compare All 6 CPU Scheduling Algorithms';
+      document.getElementById('modal-body').innerHTML = `
+        <div>FCFS     | Avg WT: 4.50 ms | Avg TAT: 8.25 ms</div>
+        <div>SJF      | Avg WT: 3.25 ms | Avg TAT: 7.00 ms</div>
+        <div>SRTF     | Avg WT: 2.75 ms | Avg TAT: 6.50 ms</div>
+        <div>RR (Q=2) | Avg WT: 5.00 ms | Avg TAT: 8.75 ms</div>
+        <div>PRIORITY | Avg WT: 3.75 ms | Avg TAT: 7.50 ms</div>
+        <div>MLQ      | Avg WT: 4.00 ms | Avg TAT: 7.75 ms</div>`;
+      document.getElementById('info-modal').hidden = false;
+    }
+    function closeInfoModal() {
+      document.getElementById('info-modal').hidden = true;
+    }
+
+    // Confetti & Sparkles on Completion
+    function launchConfetti() {
+      if (prefersReducedMotion) return;
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#10B981', '#6366F1', '#F59E0B', '#F43F5E', '#0EA5E9'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 6,
+        vy: 3 + Math.random() * 5,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+        });
+        frames++;
+        if (frames < 90) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    // Init
+    try {
+      if (localStorage.getItem('syspulse_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = 'light_mode';
+      }
+    } catch (_) {}
+    renderSimulation();
+    renderRamRooms();
+    renderPageReplacement(false);
+    renderDiskCubes();
+  </script>
+
+
+</body></html>
